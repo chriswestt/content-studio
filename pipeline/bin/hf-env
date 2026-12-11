@@ -1,0 +1,14 @@
+# Source me before running HyperFrames or any Creator Skill Pack skill on this Linux box:
+#   source /workspace/pipeline/bin/hf-env
+# - Node 22 (side-by-side at ~/.local/opt/node22) goes first on PATH; system node v20 (/usr/bin/node) is untouched.
+# - linux-shims/: swiftc (Apple Vision face/gaze helpers -> OpenCV YuNet + MediaPipe) and an ffmpeg wrapper
+#   (VideoToolbox encoders -> libx264). Plain ffmpeg calls pass straight through.
+export PATH="/workspace/pipeline/bin/linux-shims:$HOME/.local/opt/node22/bin:$HOME/.local/bin:$PATH"
+export npm_config_prefix="$HOME/.local/opt/node22"
+export HYPERFRAMES_BROWSER_PATH="$(ls -d $HOME/.cache/chrome-headless-shell/chrome-headless-shell/linux-*/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | tail -1)"
+export STT_ENGINE="${STT_ENGINE:-local}"
+# Keep the pinned HyperFrames 0.8.186 (ROLE.md). A bare `hyperframes`/`npx hyperframes` launch
+# silently auto-installed 0.9.32 on 2026-11-10 and is not part of this stack.
+export HYPERFRAMES_NO_UPDATE_CHECK=1
+export HYPERFRAMES_NO_AUTO_INSTALL=1
+export HYPERFRAMES_SKIP_SKILLS=1   # stop `hyperframes init` from overwriting the pack-pinned skill symlinks in ~/.claude/skills

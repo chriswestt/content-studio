@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""llm: one call, model fallback Grok (xAI) -> Claude Opus 4.7 (Chris, 2026-12-10: Codex removed from editing).
+stdout = the answer; the model used (and why earlier ones were skipped) goes to stderr.
+
+usage: llm [--tools none|read|write|shell] [--cwd DIR] [--mcp CONFIG --allow TOOLNAMES] "task"    (task "-" = read stdin)
+  --tools read   model may read files            (claude: Read          · codex: read-only sandbox)
+  --tools write  model may read and write files  (claude: Read,Write    · codex: workspace-write under --cwd)
+  --tools shell  model may run commands + network (claude: Read,Bash    · codex: workspace-write + network)
+  --mcp/--allow  claude-only MCP tools (e.g. Composio).
+Grok here is the plain xAI chat API: text in, text out. For --tools read the files named in the prompt (/workspace/**.md|txt|json|csv) are pasted
+into the request; for --tools write/shell or --mcp it is skipped on purpose (it cannot write files or run commands), so Claude does those.
+Codex is NOT in the default order any more (it hit its usage limit and its calls wasted time). Opt in with LLM_ORDER=grok,claude,codex.
+Env: LLM_ORDER (default "grok,claude"), LLM_TIMEOUT (s, per model; default 900 for --tools none, 1800 otherwise; Grok is capped at 420 s so a slow Grok never eats the Claude budget), LLM_CODEX_MODEL,
+     LLM_GROK_MODEL (default grok-4), LLM_GROK_BASE (default https://api.x.ai/v1).
+Grok needs XAI_API_KEY or ~/.secrets/xai_api_key (value never printed). Without it Grok is skipped instantly and Claude answers.
+Every model call is killed with its whole process group on timeout (2026-12-10: a stalled Claude call used to hang a job for 30+ minutes per try).
+"""
+import argparse, json, os, re, signal, subprocess, sys, tempfile, time, urllib.request, urllib.error
+from pathlib import Path
+
+HOME = Path.home(); BIN = HOME / ".local/bin"
+FAIL = re.compile(r"spend limit|credit balance|rate limit|usage limit|quota|not logged in|invalid api key|authentication|unauthorized|overloaded", re.I)
+
+def log(m): print(f"[llm] {m}", file=sys.stderr, flush=True)
+
+def env():
+    e = dict(os.environ, PATH=f"{BIN}:{os.environ.get('PATH', '')}")
+    tok = HOME / ".claude/oauth_token"
+    if tok.exists() and not e.get("CLAUDE_CODE_OAUTH_TOKEN"): e["CLAUDE_CODE_OAUTH_TOKEN"] = tok.read_text().strip()
+    return e
+
+def run(cmd, task, T, cwd=None):
+    """subprocess.run with a hard timeout that kills the WHOLE process group (the old subprocess.run(timeout=) left claude/node children running)."""
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=cwd, env=env(), start_new_session=True)
+    # The model runs in its own process group so a timeout can kill its whole tree. A job Cancel (SIGTERM to the job's group) must reach it too:
+    def _term(sig, frm):
+        try: os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError: pass
+        os._exit(143)
+    signal.signal(signal.SIGTERM, _term)
+    try:
+        out, err = p.communicate(task, timeout=T)
+    except subprocess.TimeoutExpired:
+        try: os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError: pass
+        p.communicate()
+        raise RuntimeError(f"no answer within {T}s (stalled; process group killed)")
+    return p.returncode, out, err
+
+def claude(task, a, T):
+    cmd = ["claude", "-p", "--model", "claude-opus-4-7"]
+    tools = {"read": "Read", "write": "Read,Write", "shell": "Read,Bash"}.get(a.tools)
+    if a.mcp: cmd += ["--mcp-config", a.mcp, f"--allowedTools={a.allow or ''}" + (f",{tools}" if tools else "")]
+    elif tools: cmd += ["--allowedTools", tools]
+    rc, out, err = run(cmd, task, T, a.cwd)
+    o = out.strip()
+    if rc or not o or (len(o) < 400 and FAIL.search(o)): raise RuntimeError((o or err.strip())[-300:])
+    return out
+
+def codex(task, a, T):
+    with tempfile.NamedTemporaryFile("r", suffix=".txt", delete=False) as f: last = f.name
+    cmd = ["codex", "exec", "--skip-git-repo-check", "-C", a.cwd, "-o", last]
+    if os.environ.get("LLM_CODEX_MODEL"): cmd += ["-m", os.environ["LLM_CODEX_MODEL"]]
+    if a.tools in ("write", "shell"): cmd += ["-s", "workspace-write"]
+    else: cmd += ["-s", "read-only"]
+    if a.tools == "shell": cmd += ["-c", "sandbox_workspace_write.network_access=true"]
+    try: rc, o, e = run(cmd + ["-"], task, T)
+    except Exception: Path(last).unlink(missing_ok=True); raise
+    out = Path(last).read_text() if Path(last).exists() else ""; Path(last).unlink(missing_ok=True)
+    if rc or not out.strip(): raise RuntimeError((e or o).strip()[-300:])
+    return out
+
+def grok(task, a, T):
+    if a.tools in ("write", "shell") or a.mcp:
+        raise RuntimeError("skipped: the xAI chat API has no write/shell/MCP tools, so it cannot do a --tools " + (a.tools if not a.mcp else "mcp") + " task at full quality")
+    if a.tools == "read":
+        # Read-only tasks name the files to read (e.g. the clip finder's transcript + voice guide). The chat API cannot open files, so paste them in:
+        # same inputs as Claude would read. If a named file is too big or unreadable, skip Grok instead of answering with less context.
+        paths = []
+        for m in re.finditer(r"/workspace/[A-Za-z0-9_./@-]+\.(?:md|txt|json|csv)", task):
+            if m.group(0) not in paths: paths.append(m.group(0))
+        blocks, total = [], 0
+        for fp in paths:
+            q = Path(fp)
+            if not q.is_file(): continue  # prompts say some files "may be empty/missing"; Claude would skip them too
+            txt = q.read_text(errors="replace"); total += len(txt)
+            blocks.append(f"=== FILE {fp} ===\n{txt}\n=== END FILE ===")
+        if total > 400000: raise RuntimeError(f"skipped: {total} chars of referenced files is too much to paste into the xAI request")
+        task = task + "\n\nYou cannot open files, so every file named above is pasted here in full:\n\n" + "\n\n".join(blocks)
+    kf = HOME / ".secrets/xai_api_key"
+    key = os.environ.get("XAI_API_KEY") or (kf.read_text().strip() if kf.exists() else "")
+    if not key: raise RuntimeError("no XAI_API_KEY / ~/.secrets/xai_api_key")
+    model = os.environ.get("LLM_GROK_MODEL", "grok-4")
+    req = urllib.request.Request(os.environ.get("LLM_GROK_BASE", "https://api.x.ai/v1").rstrip("/") + "/chat/completions", method="POST",
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "content-studio-llm/1.0"},
+        data=json.dumps({"model": model, "messages": [{"role": "user", "content": task}], "temperature": 0}).encode())
+    try:
+        with urllib.request.urlopen(req, timeout=T) as r: j = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"xAI HTTP {e.code} ({model}): " + e.read().decode("utf-8", "replace")[:200].replace(key, "***"))
+    out = (j.get("choices") or [{}])[0].get("message", {}).get("content") or ""
+    if not out.strip(): raise RuntimeError(f"xAI ({model}) returned an empty answer")
+    return out
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("task"); ap.add_argument("--tools", default="none", choices=["none", "read", "write", "shell"])
+    ap.add_argument("--cwd", default="/workspace"); ap.add_argument("--mcp"); ap.add_argument("--allow")
+    a = ap.parse_args()
+    task = sys.stdin.read() if a.task == "-" else a.task
+    T = int(os.environ.get("LLM_TIMEOUT") or (900 if a.tools == "none" and not a.mcp else 1800))
+    for name in os.environ.get("LLM_ORDER", "grok,claude").split(","):
+        name = name.strip(); t0 = time.time()
+        try:
+            out = {"claude": claude, "codex": codex, "grok": grok}[name](task, a, min(T, 420) if name == "grok" else T)
+            log(f"model used: {name} ({time.time() - t0:.0f}s)"); sys.stdout.write(out); return 0
+        except Exception as e:
+            log(f"{name} unavailable after {time.time() - t0:.0f}s: {str(e)[:200]}")
+    log("all models failed"); return 1
+
+if __name__ == "__main__":
+    sys.exit(main())

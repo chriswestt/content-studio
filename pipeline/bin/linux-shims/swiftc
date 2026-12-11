@@ -1,0 +1,9 @@
+#!/bin/bash
+# Linux stand-in for `swiftc -O <helper>.swift -o <exe>` used by the Creator Skill Pack (Content Editor agent, 2026-10-22).
+# Instead of compiling Apple Vision code, it writes <exe> as a small script that runs the OpenCV/MediaPipe equivalent.
+src=""; exe=""
+while [ $# -gt 0 ]; do case "$1" in -o) exe="$2"; shift 2;; *.swift) src="$1"; shift;; *) shift;; esac; done
+mode=$(basename "$src" .swift)
+case "$mode" in face_boxes|faces|gaze) ;; *) echo "swiftc shim: no Linux fallback for $src" >&2; exit 1;; esac
+D="$(cd "$(dirname "$0")" && pwd)"
+printf '#!/bin/bash\nexec "%s/.venv-vision/bin/python" "%s/vision_faces.py" %s "$@"\n' "$D" "$D" "$mode" > "$exe" && chmod +x "$exe"

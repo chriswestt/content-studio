@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""reel-bg-swap: swap a talking-head reel's background and add a simple relight look. Free, CPU only.
+Usage: reel-bg-swap IN.mp4 OUT.mp4 --bg IMAGE_OR_VIDEO [--look none|golden|rim|window|cool|spotlight]
+                    [--start S] [--duration D] [--height 1280] [--compare] [--strength 1.0] [--keep-bg-audio]
+Matting: RobustVideoMatting (ONNX, CPU). Compositing: color match + light wrap + fake key/rim light on the matte.
+--compare writes a before | swap-only | swap+look side-by-side (720p tall) instead of the plain result.
+"""
+import argparse, subprocess, sys, os, numpy as np, cv2, onnxruntime as ort
+
+MODEL = os.environ.get("RVM_MODEL", "/workspace/edit-work/relight-bg/models/rvm_mobilenetv3_fp32.onnx")
+ap = argparse.ArgumentParser()
+ap.add_argument("inp"); ap.add_argument("out")
+ap.add_argument("--bg", required=True)
+ap.add_argument("--look", default="golden")
+ap.add_argument("--start", type=float, default=0); ap.add_argument("--duration", type=float, default=0)
+ap.add_argument("--height", type=int, default=1280)
+ap.add_argument("--strength", type=float, default=1.0)
+ap.add_argument("--ds", type=float, default=0.0, help="matting downsample ratio (0 = auto)")
+ap.add_argument("--compare", action="store_true")
+ap.add_argument("--no-audio", action="store_true")
+ap.add_argument("--pre", default="", help="extra ffmpeg filter before scaling, e.g. transpose=2 for a sideways file")
+a = ap.parse_args()
+
+H = a.height - a.height % 2; W = int(round(H * 9 / 16)); W -= W % 2
+ds = a.ds or (0.5 if H <= 1280 else 0.375)
+fps = 30
+tin = ["-ss", str(a.start)] if a.start else []
+tdur = ["-t", str(a.duration)] if a.duration else []
+rd = subprocess.Popen(["ffmpeg", "-v", "error", *tin, *tdur, "-i", a.inp, "-an", "-vf", (a.pre + "," if a.pre else "") + f"fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                       "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+
+# background: image or looping video
+is_vid = a.bg.lower().endswith((".mp4", ".mov", ".m4v", ".webm"))
+bgrd = None; bg_img = None
+if is_vid:
+    bgrd = subprocess.Popen(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", a.bg, "-an", "-vf", f"fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+else:
+    im = cv2.cvtColor(cv2.imread(a.bg), cv2.COLOR_BGR2RGB)
+    s = max(W / im.shape[1], H / im.shape[0])
+    im = cv2.resize(im, (int(im.shape[1] * s + .5), int(im.shape[0] * s + .5)), interpolation=cv2.INTER_AREA)
+    y0 = (im.shape[0] - H) // 2; x0 = (im.shape[1] - W) // 2
+    bg_img = im[y0:y0 + H, x0:x0 + W].astype(np.float32) / 255
+
+OW = W * (3 if a.compare else 1)
+audio = [] if a.no_audio else ["-i", a.inp]
+enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{H}", "-r", str(fps), "-i", "-",
+                        *([*tin, *tdur, "-i", a.inp, "-map", "0:v", "-map", "1:a?", "-c:a", "aac", "-shortest"] if audio else []),
+                        "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
+
+sess = ort.InferenceSession(MODEL, providers=["CPUExecutionProvider"])
+rec = [np.zeros((1, 1, 1, 1), np.float32) for _ in range(4)]
+dsr = np.array([ds], np.float32)
+
+# looks: (key color RGB, key dir x (-1 left..1 right), key strength, rim color, rim strength, rim side, ambient tint, vignette, bg dim)
+LOOKS = {
+ "none":     dict(),
+ "golden":   dict(key=(1.0, .72, .42), kx=-1, ks=.55, rim=(1.0, .78, .5), rs=.9, rx=1, tint=(1.04, .98, .9), vig=.35, bgd=.95),
+ "rim":      dict(key=(.9, .9, 1.0), kx=0, ks=.0, rim=(1.0, .75, .45), rs=1.3, rx=1, tint=(1, 1, 1), vig=.45, bgd=.7, dark=.75),
+ "window":   dict(key=(.95, .97, 1.0), kx=-1, ks=.5, rim=(.9, .95, 1), rs=.35, rx=-1, tint=(.98, 1, 1.03), vig=.2, bgd=1.0),
+ "cool":     dict(key=(.55, .75, 1.0), kx=1, ks=.5, rim=(.5, .7, 1), rs=1.0, rx=-1, tint=(.92, .98, 1.08), vig=.35, bgd=.85),
+ "spotlight":dict(key=(1.0, .95, .85), kx=0, ks=.6, rim=(1, 1, 1), rs=.3, rx=1, tint=(1, 1, 1), vig=.7, bgd=.6, dark=.8, spot=True),
+}
+L = LOOKS.get(a.look, {})
+st = a.strength
+gx = np.linspace(-1, 1, W, dtype=np.float32)[None, :, None]
+gy = np.linspace(-1, 1, H, dtype=np.float32)[:, None, None]
+vig_map = 1 - np.clip((gx ** 2 + gy ** 2) / 2, 0, 1)  # 1 center -> 0 corners
+ema_gain = None
+fsz = W * H * 3
+n = 0
+while True:
+    buf = rd.stdout.read(fsz)
+    if len(buf) < fsz: break
+    src = np.frombuffer(buf, np.uint8).reshape(H, W, 3).astype(np.float32) / 255
+    if is_vid:
+        b = bgrd.stdout.read(fsz); bg = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32) / 255
+    else:
+        bg = bg_img
+    fgr, pha, *rec = sess.run(None, {"src": src.transpose(2, 0, 1)[None], "r1i": rec[0], "r2i": rec[1], "r3i": rec[2], "r4i": rec[3], "downsample_ratio": dsr})
+    fg = fgr[0].transpose(1, 2, 0); al = pha[0, 0][..., None]
+    # tighten the matte a hair so no halo of old background remains
+    al = np.clip((al - 0.04) / 0.92, 0, 1)
+
+    # background dim for look
+    bgl = bg * L.get("bgd", 1.0) if L else bg
+    plain_fg = fg
+    # --- color match fg to new bg (matte-weighted means, smoothed) ---
+    wsum = al.sum() + 1e-6
+    fmean = (fg * al).sum((0, 1)) / wsum
+    bmean = bgl.reshape(-1, 3).mean(0)
+    gain = np.clip((bmean / (fmean + 1e-4)) ** 0.5, 0.75, 1.3)
+    gain = gain / gain.mean() ** 0.5 * 0 + gain  # keep per-channel
+    ema_gain = gain if ema_gain is None else ema_gain * .9 + gain * .1
+    fg_m = fg * (1 + (ema_gain - 1) * 0.5)
+    # --- light wrap: new bg bleeds onto the inner edge of the subject ---
+    inner = np.clip(al - cv2.GaussianBlur(al, (0, 0), 6)[..., None] if False else al - cv2.erode(al, np.ones((7, 7), np.uint8))[..., None], 0, 1)
+    inner = cv2.GaussianBlur(inner, (0, 0), 4)[..., None] if inner.ndim == 2 else cv2.GaussianBlur(inner[..., 0], (0, 0), 4)[..., None]
+    bgblur = cv2.GaussianBlur(bgl, (0, 0), 14)
+    fg_m = fg_m + bgblur * inner * 0.7
+    fg_m = np.clip(fg_m, 0, 1)
+    base = fg_m * al + bgl * (1 - al)  # swap only
+
+    out = base
+    if L:
+        f = fg_m * np.array(L.get("tint", (1, 1, 1)), np.float32) * L.get("dark", 1.0) ** st
+        # key light: directional gradient across the subject (bright on key side, falls off to the other)
+        if L.get("ks", 0) > 0:
+            if L.get("spot"):
+                g = np.clip(1 - np.sqrt((gx / .9) ** 2 + ((gy + .25) / 1.1) ** 2), 0, 1)
+            else:
+                g = (gx * L["kx"] * 0.5 + 0.5)
+            kc = np.array(L["key"], np.float32)
+            lift = (g - 0.5) * 2 * L["ks"] * st
+            f = f * (1 + np.clip(lift, 0, None) * kc) * (1 + np.clip(lift, None, 0) * 0.6)
+        # rim light: thin bright band along the matte edge on the rim side, from the matte itself
+        if L.get("rs", 0) > 0:
+            sh = int(W * 0.012) * (1 if L["rx"] > 0 else -1)
+            M = np.float32([[1, 0, -sh], [0, 1, 0]])
+            shifted = cv2.warpAffine(al[..., 0], M, (W, H))
+            band = np.clip(al[..., 0] - shifted, 0, 1)
+            band = cv2.GaussianBlur(band, (0, 0), 5)[..., None]
+            f = f + band * np.array(L["rim"], np.float32) * L["rs"] * st * 0.55
+        f = np.clip(f, 0, 1)
+        out = f * al + bgl * (1 - al)
+        # soft warm/cool vignette over the whole frame
+        v = 1 - L.get("vig", 0) * st * (1 - vig_map) ** 1.5
+        out = np.clip(out * v, 0, 1)
+    frame = out
+    if a.compare:
+        frame = np.concatenate([src, base, out], axis=1)
+    enc.stdin.write((np.clip(frame, 0, 1) * 255 + .5).astype(np.uint8).tobytes())
+    n += 1
+    if n % 30 == 0: print(f"{n} frames", file=sys.stderr)
+enc.stdin.close(); enc.wait()
+rd.terminate()
+if bgrd: bgrd.terminate()
+print("done", a.out, n, "frames")

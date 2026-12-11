@@ -1,0 +1,26 @@
+# never commit secrets or media
+.env
+.env.*
+!.env.example
+.dev.vars
+.secrets/
+*.key
+pipeline/.venv/
+pipeline/bin/linux-shims/.venv-vision/
+pipeline/out/
+pipeline/inbox/
+pipeline/testdata/
+pipeline/app/jobs/
+pipeline/app/backups/
+pipeline/app/url.txt
+pipeline/app/r2_uploads.json
+pipeline/composio/state.json
+pipeline/thumbnails/library/frames/
+pipeline/thumbnails/library/cutouts/
+*.log
+__pycache__/
+node_modules/
+.wrangler/
+*.mp4
+*.mov
+*.m4a

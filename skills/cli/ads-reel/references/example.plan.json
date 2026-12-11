@@ -1,0 +1,21 @@
+{
+ "title": "AI Agency Owners",
+ "hook": {"word": "CLIENTS", "until": 0.85},
+ "keywords": ["clients", "referrals", "respect", "exactly", "scaled", "$110,000", "trap"],
+ "caps": ["AI agency owners", "is not the reason"],
+ "zoom_every": 2.6,
+ "broll": [
+  {"kind": "stock", "start": 1.9, "end": 4.55, "src": "assets/broll/gen-quiet-phone.jpg"},
+  {"kind": "flow", "start": 8.4, "end": 11.3, "title": "YOUR WAY OUT", "steps": [["STUCK", "No clients, no referrals, no respect"], ["THE SHIFT", "An AI-operated business"], ["SCALE", "Over $110,000 per month"]]},
+  {"kind": "stat", "start": 13.5, "end": 15.25, "src": "assets/broll/gen-automation.jpg", "value": 110000, "prefix": "$", "label": "per month"}
+ ],
+ "icons": [
+  {"name": "relationships", "t": 4.6, "until": 5.95},
+  {"name": "systems", "t": 12.05, "until": 13.4},
+  {"name": "form", "t": 16.1, "until": 17.42}
+ ],
+ "texts": [
+  {"text": "Built to run without you", "start": 11.36, "end": 13.45},
+  {"text": "Apply below \u2193", "start": 15.44, "end": 17.42, "cta": true}
+ ]
+}

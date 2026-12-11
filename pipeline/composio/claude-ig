@@ -1,0 +1,17 @@
+#!/bin/bash
+# Instagram research agent, model fallback Claude Opus 4.7 -> Codex -> Grok (Chris's rule).
+# Claude gets the Instagram-only Composio MCP session; Codex gets the same task plus shell access to the
+# read-only executor /workspace/pipeline/lib/cx.py (write actions are refused there). Model used -> stderr.
+# usage: ./claude-ig "<task>"
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"; LLM=/workspace/pipeline/bin/llm; PY=/workspace/pipeline/.venv/bin/python
+TASK="$1"
+export COMPOSIO_API_KEY="$(cat ~/.secrets/composio_api_key)"   # expanded into the MCP header at runtime, never printed
+[ -f "$DIR/instagram.mcp.json" ] || $PY "$DIR/instagram_session.py" create >/dev/null
+if LLM_ORDER=claude $LLM --mcp "$DIR/instagram.mcp.json" --allow mcp__composio-instagram "$TASK"; then exit 0; fi
+exec env LLM_ORDER=codex,grok $LLM --tools shell --cwd /workspace "$TASK
+
+Tools for this task: you have no MCP tools. Read Instagram data through the read-only Composio executor, e.g.
+$PY -c 'import sys,json; sys.path.insert(0,\"/workspace/pipeline/lib\"); import cx; print(json.dumps(cx.run(\"INSTAGRAM_GET_USER_MEDIA\", {\"limit\": 25}, \"instagram\"))[:20000])'
+Useful slugs: INSTAGRAM_GET_USER_MEDIA (paginate with \"after\"), INSTAGRAM_GET_POST_INSIGHTS ({\"ig_post_id\": ID, \"metric\": [...]}), INSTAGRAM_GET_USER_INFO.
+Read-only: never post, comment, reply, DM, like or delete anything. Never print the Composio key."

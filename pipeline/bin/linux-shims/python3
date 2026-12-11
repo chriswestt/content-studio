@@ -1,0 +1,3 @@
+#!/bin/bash
+# Pack python (3.12 venv: numpy, soundfile, requests, Pillow, fontTools, OpenCV, MediaPipe, playwright, scipy). Only on PATH after sourcing hf-env.
+exec "/workspace/pipeline/bin/linux-shims/.venv-vision/bin/python" "$@"

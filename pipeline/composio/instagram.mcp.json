@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "composio-instagram": {
+      "type": "http",
+      "url": "https://backend.composio.dev/tool_router/trs_YOUR_TOOL_ROUTER_SESSION/mcp",
+      "headers": {
+        "x-api-key": "${COMPOSIO_API_KEY}"
+      }
+    }
+  }
+}

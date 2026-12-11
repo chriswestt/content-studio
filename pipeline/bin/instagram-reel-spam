@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""instagram-reel-spam (alias: trial-pack): one raw clip -> 16 Instagram trial reels.
+
+  01 raw              the clip as is (9:16, ends ~0.2 s after the last word)
+  02-06 h1..h5        same clip, a different on-screen headline each
+  07-11 h1..h5 songA  the 5 headline versions with song A under Chris's voice
+  12-16 h1..h5 songB  the 5 headline versions with song B (a different track)
+
+Usage:
+  instagram-reel-spam CLIP HEADLINES.txt [--out DIR] [--name SLUG] [--songs A B] [--song-starts SA SB]
+                      [--caption FILE_OR_TEXT] [--speech | --no-speech] [--crop-x FRAC] [--keep-end]
+                      [--bed-db -19] [--y FRAC]
+
+  HEADLINES.txt  5 lines, one headline per line (write \n inside a line to force a break; breaks are
+                 re-balanced automatically). Blank lines and lines starting with # are ignored.
+  --songs        two audio files. Default: two different tracks from the reel-rotation manifest
+                 (A = next track, B = two tracks later; own state file, so broll-text-reel's rotation is
+                 untouched), and consecutive clips never share a track.
+  --caption      text or a file. {headline} is replaced per reel. Default: exactly  Comment "SAUCE" for my free 3 hour AI agency course (Chris, 2026-12-09).
+  --speech       force "clip has talking" (keep voice, song under it). --no-speech mutes the clip audio
+                 and the song plays at full bed volume, like the B-roll reels. Default: auto-detect.
+  --crop-x       0..1 horizontal crop centre when the source is wider than 9:16 (default 0.5).
+  --keep-end     don't trim the tail (default trims to ~0.2 s after the last word).
+Output: DIR/<slug>-NN-<label>.mp4 + .txt caption, contact-sheet.jpg, pack.md (what is what),
+        post-order.txt and queue-rows.md (suggested posting order, see trial-pack.md).
+Nothing is posted or uploaded. No sound effects. Title layout = broll-text-layout.py (top >=15%,
+nothing below 65%, text <= 80% width, balanced centred lines).
+"""
+import argparse, json, os, re, subprocess, sys, tempfile
+from pathlib import Path
+
+BIN = Path("/workspace/pipeline/bin")
+FONT = "/workspace/knowledge/businesses/aiob/brand/fonts/NeueHaasDisplay-Bold.ttf"
+ROT = Path("/workspace/media/music/reel-rotation")
+FIXED = [{"file": "/workspace/media/music/reel-spam/diamonds-dancing.mp3", "title": "Diamonds Dancing", "start": 14.25},
+         {"file": "/workspace/media/music/reel-spam/chill-identity-bed.mp3", "title": "Chill bed (Identity)", "start": 46.4}]
+STATE = ROT / "reel-spam-state.json"
+SAUCE = 'Comment "SAUCE" for my free 3 hour AI agency course'  # Chris, 2026-12-09: exactly this, nothing else
+# posting order: no two neighbours share a headline or a version type (H = headline only, A/B = song)
+ORDER = [("h1","A"),("h2","B"),("h3","H"),("h4","A"),("h5","B"),("raw",""),("h1","H"),("h2","A"),("h3","B"),
+         ("h4","H"),("h5","A"),("h1","B"),("h2","H"),("h3","A"),("h4","B"),("h5","H")]
+
+def run(cmd, **kw):
+    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if r.returncode: sys.exit("failed: " + " ".join(map(str, cmd[:4])) + "\n" + r.stderr[-900:])
+    return r
+
+def probe(p):
+    j = json.loads(run(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(p)]).stdout)
+    v = next(s for s in j["streams"] if s["codec_type"] == "video")
+    return v, any(s["codec_type"] == "audio" for s in j["streams"]), float(j["format"]["duration"])
+
+def mean_db(p, start=0, dur=None):
+    cmd = ["ffmpeg","-v","info","-nostats","-i",str(p),"-vn","-af","volumedetect","-f","null","-"]
+    m = re.search(r"mean_volume: (-?[\d.]+) dB", subprocess.run(cmd, capture_output=True, text=True).stderr)
+    return float(m.group(1)) if m else -91.0
+
+def last_sound_end(p, dur):
+    """End of the last real sound (silencedetect): the tail silence starts there."""
+    err = subprocess.run(["ffmpeg","-v","info","-nostats","-i",str(p),"-vn","-af","silencedetect=noise=-38dB:d=0.25","-f","null","-"],
+                         capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", err)]
+    ends = [float(x) for x in re.findall(r"silence_end: (-?[\d.]+)", err)]
+    # the last silence is a tail silence if it never ended, or ended at the end of the file
+    if starts and (len(starts) > len(ends) or ends[-1] >= dur - 0.15):
+        return max(starts[-1], 0.5)
+    return dur
+
+def lufs(path, ss=0.0, t=None):
+    """Integrated loudness (EBU R128, LUFS) of the audio in [ss, ss+t]."""
+    cmd = ["ffmpeg","-hide_banner","-nostats","-ss",f"{ss}","-i",str(path)]
+    if t is not None: cmd += ["-t",f"{t}"]
+    err = subprocess.run(cmd+["-vn","-af","ebur128","-f","null","-"], capture_output=True, text=True).stderr
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", err[err.rfind("Summary:"):])
+    return float(m[-1]) if m else None
+
+def layout(title, workdir, y):
+    # A headline that carries an explicit \n keeps that break (Chris picked the wording and the break);
+    # otherwise the layout script balances the lines itself.
+    keep = "1" if (chr(92) + "n") in title else "0"
+    run(["python3", str(BIN/"broll-text-layout.py"), title, str(workdir), FONT, str(y), keep, "2"])
+    g = lambda n: (Path(workdir)/n).read_text().strip()
+    return int(g("nlines.txt")), g("fontsize.txt"), g("borderw.txt"), int(g("spacing.txt")), int(g("y1.txt"))
+
+def pick_songs(args):
+    man = json.loads((ROT/"manifest.json").read_text())["tracks"]
+    def info(t): return {"file": str(ROT/t["file"]), "title": f'{t["title"]}, {t["artist"]}', "start": float(t.get("viral_start_sec", 0))}
+    if args.songs:
+        out = []
+        for i, f in enumerate(args.songs):
+            hit = next((t for t in man if Path(t["file"]).name == Path(f).name), None)
+            fx = next((t for t in FIXED if Path(t["file"]).name == Path(f).name), None)
+            d = info(hit) if hit else (dict(fx) if fx else {"file": f, "title": Path(f).stem, "start": 0.0})
+            d["file"] = f
+            if args.song_starts: d["start"] = float(args.song_starts[i])
+            out.append(d)
+        return out
+    # Chris 2026-12-09 9:45 PM: reel spam only ever uses these two songs (no 5-track rotation; broll-text-reel's rotation untouched)
+    return [dict(f) for f in FIXED]
+
+def _old_rotation(args):
+    n = 0
+    if STATE.is_file():
+        try: n = int(json.loads(STATE.read_text()).get("next_index", 0))
+        except Exception: n = 0
+    k = len(man)
+    a, b = man[n % k], man[(n + 2) % k]
+    if not args.dry: STATE.write_text(json.dumps({"next_index": (n + 1) % k}, indent=2) + "\n")
+    return [info(a), info(b)]
+
+def main():
+    ap = argparse.ArgumentParser(add_help=True)
+    ap.add_argument("clip"); ap.add_argument("headlines")
+    ap.add_argument("--out"); ap.add_argument("--name")
+    ap.add_argument("--songs", nargs=2); ap.add_argument("--song-starts", nargs=2)
+    ap.add_argument("--caption"); ap.add_argument("--speech", action="store_true"); ap.add_argument("--no-speech", action="store_true")
+    ap.add_argument("--crop-x", type=float, default=0.5); ap.add_argument("--keep-end", action="store_true")
+    ap.add_argument("--bed-db", type=float, default=-19.0,
+                    help="talking clip: how far (LU) the loudness-matched song sits under the clip's voice (default -19 = song A level on clip-1209a)"); ap.add_argument("--y", type=float, default=0.1625)
+    ap.add_argument("--dry", action="store_true", help="plan only: print what would be built")
+    ap.add_argument("--layout", choices=["auto","above","crop"], default="auto",
+                    help="above = full uncropped video scaled to 1080 wide on a 1080x1920 canvas, headline in the empty space above it (default for 16:9 sources); crop = fill the frame (old behaviour, uses --crop-x)")
+    ap.add_argument("--bg", choices=["black","blur"], default="black", help="canvas behind the video in the above layout (default black)")
+    ap.add_argument("--video-y", type=int, default=545, help="top edge (px of 1920) of the video in the above layout (default 545 = 28%, per Chris reference)")
+    ap.add_argument("--only", help="comma list of labels (e.g. h4,h4-songA,h4-songB): render just those files (same numbering), skip contact sheet and pack files")
+    args = ap.parse_args()
+
+    clip = Path(args.clip)
+    if not clip.is_file(): sys.exit("clip not found: " + str(clip))
+    heads = [l.strip() for l in Path(args.headlines).read_text().splitlines() if l.strip() and not l.lstrip().startswith("#")]
+    if len(heads) != 5: sys.exit(f"need exactly 5 headlines, got {len(heads)}")
+    slug = args.name or re.sub(r"[^a-z0-9]+", "-", clip.stem.lower()).strip("-")[:40]
+    out = Path(args.out or f"/workspace/pipeline/out/reel-spam/{slug}"); out.mkdir(parents=True, exist_ok=True)
+
+    v, has_audio, dur = probe(clip)
+    W, H = int(v["width"]), int(v["height"])
+    speech = has_audio and (args.speech or (not args.no_speech and mean_db(clip) > -45))
+    end = dur
+    if has_audio and speech and not args.keep_end:
+        end = min(dur, last_sound_end(clip, dur) + 0.2)
+    # reframe to 1080x1920: scale to cover, crop (x = --crop-x for wide sources)
+    cx = f"(iw-1080)*{min(max(args.crop_x,0.0),1.0)}"
+    reframe = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:{cx}:(ih-1920)/2,setsar=1,fps=30,format=yuv420p"
+    layout_mode = args.layout if args.layout != "auto" else ("above" if W > H else "crop")
+    if layout_mode == "above":
+        # 9:16 canvas, the whole video (never cropped) scaled to 1080 wide, headline drawn in the empty space above it
+        vh = int(round(1080 * H / W / 2)) * 2
+        vy = args.video_y
+        if args.bg == "blur":
+            reframe = (f"split[bgs][fgs];[bgs]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:6,eq=brightness=-0.12[bgb];"
+                       f"[fgs]scale=1080:{vh}[fgv];[bgb][fgv]overlay=0:{vy},setsar=1,fps=30,format=yuv420p")
+        else:
+            reframe = f"scale=1080:{vh},pad=1080:1920:0:{vy}:black,setsar=1,fps=30,format=yuv420p"
+    print("layout:", layout_mode, file=sys.stderr)
+    # loudness-match each song (2026-12-09): measure the song segment and the voice, set the gain so the
+    # song lands args.bed_db LU under the voice, instead of a fixed -22 dB gain (tracks differ by ~7-10 LU).
+    bed_gain = {}
+    voice_l = lufs(clip, 0.0, end) if (has_audio and speech) else None
+    songs = pick_songs(args)
+    sa, sb = songs
+    if voice_l is not None:
+        for tag, sg in (("A", sa), ("B", sb)):
+            st0 = float(sg["start"])
+            td = float(run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",sg["file"]]).stdout)
+            st0 = min(st0, max(0.0, td - end - 0.1))
+            sl = lufs(sg["file"], st0, end)
+            if sl is None: bed_gain[id(sg)] = args.bed_db; continue
+            bed_gain[id(sg)] = round((voice_l + args.bed_db) - sl, 2)
+            sg["lufs"], sg["gain"] = sl, bed_gain[id(sg)]
+    print(f"clip {clip.name}: {W}x{H}, {dur:.1f}s, speech={speech}, ends at {end:.2f}s; songs A={sa['title']} B={sb['title']}", file=sys.stderr)
+    if voice_l is not None:
+        print(f"voice {voice_l:.1f} LUFS; target bed {voice_l + args.bed_db:.1f} LUFS ({args.bed_db:g} LU under voice); "
+              + "; ".join(f"song {t}: {sg.get('lufs', float('nan')):.1f} LUFS, gain {sg.get('gain', 0):+.2f} dB" for t, sg in (("A", sa), ("B", sb))), file=sys.stderr)
+    if args.dry: return
+
+    cap_t = SAUCE + "\n"
+    if args.caption:
+        cap_t = Path(args.caption).read_text() if Path(args.caption).is_file() else args.caption
+    def caption(h): return cap_t.replace("{headline}", h.replace("\\n", " ").strip()).strip() + "\n"
+
+    names, rows = {}, []
+    def render(n, label, headline, song):
+        stem = f"{slug}-{n:02d}-{label}"; dst = out/f"{stem}.mp4"
+        vf = reframe; wd = None
+        if headline:
+            wd = tempfile.mkdtemp()
+            nl, fs, bw, sp, y1 = layout(headline, wd, args.y)
+            for i in range(1, nl + 1):
+                vf += f",drawtext=fontfile={FONT}:textfile={wd}/line{i}.txt:fontsize={fs}:fontcolor=white:borderw={bw}:bordercolor=black:x=(w-text_w)/2:y={y1+(i-1)*sp}"
+        T = end
+        cmd = ["ffmpeg","-v","error","-y","-i",str(clip)]
+        if song:
+            st = song["start"]
+            td = float(run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",song["file"]]).stdout)
+            st = min(st, max(0.0, td - T - 0.1))
+            cmd += ["-ss", f"{st}", "-i", song["file"]]
+            fo = min(1.2, max(0.2, T * 0.2)) if not speech else 0.25
+            bed = bed_gain.get(id(song), args.bed_db) if speech else 0.0
+            m = f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{T:.3f},asetpts=PTS-STARTPTS,volume={bed}dB,afade=t=in:st=0:d=0.3,afade=t=out:st={max(0,T-fo):.3f}:d={fo}[m]"
+            if speech:
+                fc = f"[0:v]{vf}[v];[0:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{T:.3f}[d];{m};[d][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.84:level=false[a]"
+            else:
+                fc = f"[0:v]{vf}[v];{m.replace('[m]','[a]')}"
+            cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]"]
+        else:
+            fc = f"[0:v]{vf}[v]"
+            cmd += ["-filter_complex", fc, "-map", "[v]"]
+            if has_audio and (speech or label == "raw"):
+                cmd += ["-map", "0:a"]
+            # no-speech clip: mute the clip's own audio (no audio track) -- only songs carry sound
+        cmd += ["-t", f"{T:.3f}", "-c:v","libx264","-preset","fast","-crf","18","-r","30","-pix_fmt","yuv420p"]
+        if has_audio or song: cmd += ["-c:a","aac","-b:a","192k","-ar","48000"]
+        cmd += ["-movflags","+faststart", str(dst)]
+        run(cmd)
+        (out/f"{stem}.txt").write_text(caption(headline or heads[0]))
+        names[(label)] = dst
+        rows.append((n, label, headline, song["title"] if song else "", dst))
+        print("built", dst.name, file=sys.stderr)
+
+    only = set(args.only.split(",")) if args.only else None
+    n = 1
+    if not only or "raw" in only: render(n, "raw", None, None)
+    n += 1
+    for i, h in enumerate(heads, 1):
+        if not only or f"h{i}" in only: render(n, f"h{i}", h, None)
+        n += 1
+    for i, h in enumerate(heads, 1):
+        if not only or f"h{i}-songA" in only: render(n, f"h{i}-songA", h, sa)
+        n += 1
+    for i, h in enumerate(heads, 1):
+        if not only or f"h{i}-songB" in only: render(n, f"h{i}-songB", h, sb)
+        n += 1
+    if only: print(out); return
+
+    # contact sheet: one still per file, numbered, 4 columns x 4 rows
+    stills = out/".stills"; stills.mkdir(exist_ok=True)
+    for (num, label, h, s, dst) in rows:
+        t = min(2.0, end / 2)
+        run(["ffmpeg","-v","error","-y","-ss",f"{t}","-i",str(dst),"-frames:v","1","-vf",
+             f"scale=270:480,drawtext=fontfile={FONT}:text='{num:02d} {label}':fontsize=22:fontcolor=yellow:borderw=3:bordercolor=black:x=8:y=h-34",
+             str(stills/f"{num:02d}.png")])
+    run(["ffmpeg","-v","error","-y","-framerate","1","-i",str(stills/"%02d.png"),"-vf","tile=8x2:padding=6:color=black","-frames:v","1","-q:v","3",str(out/"contact-sheet.jpg")])
+    for f in stills.glob("*.png"): f.unlink()
+    stills.rmdir()
+
+    # pack.md + posting order
+    byname = {(r[1]): r for r in rows}
+    def key(h, kind): return "raw" if h == "raw" else (h if kind == "H" else f"{h}-song{kind}")
+    order = [byname[key(h, k)] for h, k in ORDER]
+    md = [f"# Reel spam pack: {slug}", "", f"Clip: {clip}  ({dur:.1f}s, trimmed to {end:.2f}s, speech={speech})",
+          f"Song A: {sa['title']} (starts {sa['start']}s)  |  Song B: {sb['title']} (starts {sb['start']}s)  |  bed loudness-matched to {args.bed_db:g} LU under voice (gains: A {sa.get('gain', 0):+.2f} dB, B {sb.get('gain', 0):+.2f} dB)" if speech else
+          f"Song A: {sa['title']}  |  Song B: {sb['title']}  (no speech: clip audio muted)", "", "| # | File | Headline | Song |", "|---|---|---|---|"]
+    for (num, label, h, s, dst) in rows: md.append(f"| {num:02d} | {dst.name} | {(h or '(raw, no headline)').replace(chr(92)+'n',' / ')} | {s or '-'} |")
+    (out/"pack.md").write_text("\n".join(md) + "\n")
+    (out/"post-order.txt").write_text("\n".join(f"{i+1:02d} {r[4].name}" for i, r in enumerate(order)) + "\n")
+    q = ["| # | Status | File | Title | Music | Caption file |", "|---|---|---|---|---|---|"]
+    for i, r in enumerate(order, 1):
+        q.append(f"| {slug[:12]}-{i:02d} | queued | {r[4]} | {(r[2] or '(raw)').replace(chr(92)+'n',' / ')} | {r[3] or 'none'} | {r[4].with_suffix('.txt')} |")
+    (out/"queue-rows.md").write_text("\n".join(q) + "\n")
+    print(out)
+
+main()

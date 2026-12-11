@@ -1,0 +1,182 @@
+
+## andres n=706 median=1400
+- 27,000 (19.3x) | $100k/mo sales rep vs $10k/mo sales rep | https://www.youtube.com/shorts/ubFSe1cDbJc | id=ubFSe1cDbJc
+- 26,000 (18.6x) | Taking sales calls for 8hrs straight | https://www.youtube.com/shorts/extJ3FWb2Lw | id=extJ3FWb2Lw
+- 26,000 (18.6x) | Comment “GROUP” and I’ll send my FREE sales course + community 🥀 | https://www.youtube.com/shorts/HqktiUy4j6Y | id=HqktiUy4j6Y
+- 26,000 (18.6x) | Comment “GROUP” and I’ll send my FREE sales course + community 🥀 | https://www.youtube.com/shorts/DZr5hKrN8iw | id=DZr5hKrN8iw
+- 25,000 (17.9x) | 3 ways to get past AI call screening | https://www.youtube.com/shorts/YSZKKRlVUUo | id=YSZKKRlVUUo
+- 24,000 (17.1x) | Comment “GROUP” and I’ll send my FREE sales course + community 🥀 | https://www.youtube.com/shorts/NrI9894P0fU | id=NrI9894P0fU
+- 23,000 (16.4x) | Comment “GROUP” and I’ll send my FREE sales course + community 🥀 | https://www.youtube.com/shorts/svII2Soq6e4 | id=svII2Soq6e4
+- 22,000 (15.7x) | Comment “GROUP” and I’ll send my FREE sales course + community 🥀 | https://www.youtube.com/shorts/YltYzxQ1HUw | id=YltYzxQ1HUw
+- 22,000 (15.7x) | Comment "HANDLE" and I'll send you my training on how to handle every single sales objection | https://www.youtube.com/shorts/euItNCR2WrA | id=euItNCR2WrA
+- 21,000 (15.0x) | Did you make the cut? | https://www.youtube.com/shorts/ZpiOsK3AqQ4 | id=ZpiOsK3AqQ4
+- 21,000 (15.0x) | Comment “GROUP” and I’ll send my FREE sales course + community 🥀 | https://www.youtube.com/shorts/2HiPXUOjrJU | id=2HiPXUOjrJU
+- 19,000 (13.6x) | yeah, I’ll be there👍 | https://www.youtube.com/shorts/jdHlEUKItC4 | id=jdHlEUKItC4
+- 19,000 (13.6x) | Comment "HANDLE" and I'll send you my training on how to handle every single sales objection | https://www.youtube.com/shorts/kBU-fkF1cGI | id=kBU-fkF1cGI
+- 18,000 (12.9x) | This usually happens after you called them a few times | https://www.youtube.com/shorts/OKnvO1hI00g | id=OKnvO1hI00g
+- 16,000 (11.4x) | Comment “DARK” and I’ll send you 33 Dark Psychology Tricks to Sell Anything to Anyone | https://www.youtube.com/shorts/EPsnBCt7xgY | id=EPsnBCt7xgY
+- 16,000 (11.4x) | Comment “GROUP” and I’ll send my FREE sales course + community 🥀 | https://www.youtube.com/shorts/qlBAvQwag7Y | id=qlBAvQwag7Y
+- 16,000 (11.4x) | #sales101 closing a $13k deal 🔴LIVE, full vid on my IG @Andres Contreras-Grassi | https://www.youtube.com/shorts/2SL4dVSavIs | id=2SL4dVSavIs
+- 16,000 (11.4x) | best cold call opener | https://www.youtube.com/shorts/PFcJfUe0K7A | id=PFcJfUe0K7A
+- 15,000 (10.7x) | Comment “GROUP” and I’ll send my FREE sales course + community 🥀 | https://www.youtube.com/shorts/rtMhpCr0MdI | id=rtMhpCr0MdI
+- 14,000 (10.0x) | Comment “GROUP” and I’ll send my FREE sales course + community 🥀 | https://www.youtube.com/shorts/GVFHyxgY62o | id=GVFHyxgY62o
+
+## cameron n=145 median=1100
+- 11,000 (10.0x) | Ranking Ways To Sign Clients In 2026 | https://www.youtube.com/shorts/ovzfnmVEY0A | id=ovzfnmVEY0A
+- 5,300 (4.8x) | Why I Think the Bar for 'Success' Keeps Moving | https://www.youtube.com/shorts/f3isokI8O-E | id=f3isokI8O-E
+- 4,100 (3.7x) | POV: You're a Dubai Course Seller | https://www.youtube.com/shorts/uJDuETniOW8 | id=uJDuETniOW8
+- 3,700 (3.4x) | How One Hire Cost Me $50,000/Month | https://www.youtube.com/shorts/oaZw6Ghidto | id=oaZw6Ghidto
+- 3,300 (3.0x) | Ranking Niches to Start an Agency In | https://www.youtube.com/shorts/2xqAHrcSlRQ | id=2xqAHrcSlRQ
+- 3,100 (2.8x) | I Dropped Out at 16 and Set a Goal to Be a Millionaire in 3 Years | https://www.youtube.com/shorts/684YXnQflEU | id=684YXnQflEU
+- 2,900 (2.6x) | 2 July 2024 | https://www.youtube.com/shorts/qhKazOd30Ro | id=qhKazOd30Ro
+- 2,600 (2.4x) | Ranking The Best Cities For Entrepreneurs To Live | https://www.youtube.com/shorts/MtlAyQcOV6Q | id=MtlAyQcOV6Q
+- 2,500 (2.3x) | How I Make Any Goal A Reality | https://www.youtube.com/shorts/TsWMWEtMMg8 | id=TsWMWEtMMg8
+- 2,400 (2.2x) | AI Tools EVERY Agency Needs | https://www.youtube.com/shorts/ExtEYiCwuCI | id=ExtEYiCwuCI
+- 2,300 (2.1x) | Bad, Decent & Great AI Tools | https://www.youtube.com/shorts/Jn-ukmy8zrc | id=Jn-ukmy8zrc
+- 2,300 (2.1x) | How Clawdbot Replaced My Whole Team | https://www.youtube.com/shorts/CMpg7s6E2yE | id=CMpg7s6E2yE
+- 2,300 (2.1x) | Am I Stupid For Spending $8k To Learn This? | https://www.youtube.com/shorts/wbyKIKjudEc | id=wbyKIKjudEc
+- 2,100 (1.9x) | Successful People ALL Do One Thing… | https://www.youtube.com/shorts/n2gPOH2AIds | id=n2gPOH2AIds
+- 2,100 (1.9x) | Why I’m MAXXING out all of my stats | https://www.youtube.com/shorts/l-7P-NY3c6c | id=l-7P-NY3c6c
+- 2,100 (1.9x) | How I Went From $400/Month Copywriting To Running A 6-Figure Agency | https://www.youtube.com/shorts/s3gcqkfL3xQ | id=s3gcqkfL3xQ
+- 2,100 (1.9x) | Do you understand? | https://www.youtube.com/shorts/1zGrYfVXd_0 | id=1zGrYfVXd_0
+- 2,100 (1.9x) | How To Reduce Your Agency Churn | https://www.youtube.com/shorts/WjivR_E-Agw | id=WjivR_E-Agw
+- 2,000 (1.8x) | Why Your Fav Guru Is BROKE… | https://www.youtube.com/shorts/z97k3aAtWEE | id=z97k3aAtWEE
+- 2,000 (1.8x) | 5 Things You Can Automate With Clawdbot Right Now | https://www.youtube.com/shorts/XzGJf5hVvdM | id=XzGJf5hVvdM
+
+## cole n=1090 median=1400
+- 135,000 (96.4x) | I paid Patrick Bet-David $150k for this advice | https://www.youtube.com/shorts/epkw2rlR7Ko | id=epkw2rlR7Ko
+- 88,000 (62.9x) | I paid Hormozi $200k to teach me this | https://www.youtube.com/shorts/dWKhjhXyREg | id=dWKhjhXyREg
+- 27,000 (19.3x) | A-tier player vs S-tier player | https://www.youtube.com/shorts/cJugyN2f5Vs | id=cJugyN2f5Vs
+- 26,000 (18.6x) | I paid Patrick Bet-David $150,000+ and learned this... #businesstips #businesscoaching #entrepreneur | https://www.youtube.com/shorts/MGEO28e_ZWE | id=MGEO28e_ZWE
+- 20,000 (14.3x) | My $9/hr Filipino employee is rich AF | https://www.youtube.com/shorts/bxhXBhndIvY | id=bxhXBhndIvY
+- 16,000 (11.4x) | This is Hormozi's Advice When It Comes To Money. #hormozi #entrepreneur #businesstips | https://www.youtube.com/shorts/I7FdueHM8RA | id=I7FdueHM8RA
+- 14,000 (10.0x) | $1K vs $500K budget | https://www.youtube.com/shorts/JkW5eBSq4Bw | id=JkW5eBSq4Bw
+- 13,000 (9.3x) | He accidentally found this strategy | https://www.youtube.com/shorts/CD-k7udw1Ag | id=CD-k7udw1Ag
+- 13,000 (9.3x) | SALESPEOPLE: This Is How You Build Rapport! #salestraining #salescoach #sales | https://www.youtube.com/shorts/asXBr9xYiwQ | id=asXBr9xYiwQ
+- 10,000 (7.1x) | I paid Alex Becker $25k then made $150M | https://www.youtube.com/shorts/qImIfAOpNuQ | id=qImIfAOpNuQ
+- 10,000 (7.1x) | In-person events are what actually scale | https://www.youtube.com/shorts/sgYxscFu3rU | id=sgYxscFu3rU
+- 10,000 (7.1x) | Why C students become the richest | https://www.youtube.com/shorts/AMVZR0WXops | id=AMVZR0WXops
+- 10,000 (7.1x) | Russell Brunson's Expert Secrets: The Advice That Stuck To Me #russellbrunson #ceo #entrepreneur | https://www.youtube.com/shorts/Q6_YDPL3g4Q | id=Q6_YDPL3g4Q
+- 9,500 (6.8x) | Jeff Bezos' $200B playbook | https://www.youtube.com/shorts/eKBcLKuTNjM | id=eKBcLKuTNjM
+- 9,500 (6.8x) | The number 1 thing all great closers do | https://www.youtube.com/shorts/Uspg1HiTu6w | id=Uspg1HiTu6w
+- 8,800 (6.3x) | He was forced to take Hormozi's advice | https://www.youtube.com/shorts/9eSKCHZtZuw | id=9eSKCHZtZuw
+- 8,700 (6.2x) | Easiest Way To Tell If Someone is Rich | https://www.youtube.com/shorts/FOV63rDnp14 | id=FOV63rDnp14
+- 8,500 (6.1x) | This one thing separates the beginner sales people from the elite level sales people... | https://www.youtube.com/shorts/w66lCW9J8I0 | id=w66lCW9J8I0
+- 8,500 (6.1x) | The truth about lifestyle businesses… | https://www.youtube.com/shorts/emFO7AFRXMY | id=emFO7AFRXMY
+- 7,700 (5.5x) | Is it an asset or a new job? | https://www.youtube.com/shorts/5BHjF1dg_bQ | id=5BHjF1dg_bQ
+
+## daniel n=293 median=1300
+- 14,000 (10.8x) | My team has a 1.8% close rate and I still made $3.1M in revenue last month Meaning I “lost” 4,910 | https://www.youtube.com/shorts/3F0MAVENqAA | id=3F0MAVENqAA
+- 9,000 (6.9x) | How to get rid of meetings | https://www.youtube.com/shorts/Dqoy-Xr4V7o | id=Dqoy-Xr4V7o
+- 6,700 (5.2x) | Dan Kennedy said it best. And it’s exactly what we do to Run a massive $3M/mo company. | https://www.youtube.com/shorts/RLk-Ox91EwA | id=RLk-Ox91EwA
+- 6,500 (5.0x) | Google banned this because it works too well | https://www.youtube.com/shorts/VGtzbfdyh4Y | id=VGtzbfdyh4Y
+- 6,300 (4.8x) | How to get rid of meetings | https://www.youtube.com/shorts/FEf0xaw_P9g | id=FEf0xaw_P9g
+- 5,000 (3.8x) | I spent $1M testing Facebook ads last month. Here’s what I’ve found | https://www.youtube.com/shorts/SpynIgBMB0g | id=SpynIgBMB0g
+- 4,300 (3.3x) | Biggest waste of time as a new business owner | https://www.youtube.com/shorts/C_7Dp-n_Yak | id=C_7Dp-n_Yak
+- 4,200 (3.2x) | Why Cutting Costs is the Worst Way to Make Profit | https://www.youtube.com/shorts/Aa20BdbIS7k | id=Aa20BdbIS7k
+- 3,900 (3.0x) | Hope this makes you more money. | https://www.youtube.com/shorts/3A0ymfpwDb4 | id=3A0ymfpwDb4
+- 3,300 (2.5x) | We did $5 million last month. Money changes people. This is my voice now. | https://www.youtube.com/shorts/Fky4kj6p_Yc | id=Fky4kj6p_Yc
+- 3,100 (2.4x) | Easy way to increase your sales team’s close rate | https://www.youtube.com/shorts/WFcqKetiN14 | id=WFcqKetiN14
+- 3,000 (2.3x) | Mogged by the man himself… @Iman Gadzhi | https://www.youtube.com/shorts/Q690CzxLSBk | id=Q690CzxLSBk
+- 2,900 (2.2x) | this took us from zero to $1M a month in revenue in just under a year | https://www.youtube.com/shorts/dkzKOM2kILo | id=dkzKOM2kILo
+- 2,700 (2.1x) | The problem with AI offers right now | https://www.youtube.com/shorts/fiEyE0kNoaI | id=fiEyE0kNoaI
+- 2,700 (2.1x) | I let new hires name their own salary | https://www.youtube.com/shorts/41_8Rxs7RW4 | id=41_8Rxs7RW4
+- 2,700 (2.1x) | Google ads vs Meta ads. Which is better? | https://www.youtube.com/shorts/c8QqIA69HT8 | id=c8QqIA69HT8
+- 2,700 (2.1x) | Celebrating the small wins. Let’s see where we’re at in 5 years. | https://www.youtube.com/shorts/ungufnLUrCU | id=ungufnLUrCU
+- 2,700 (2.1x) | How I find $1M per month sales reps | https://www.youtube.com/shorts/v1xzOun7csc | id=v1xzOun7csc
+- 2,600 (2.0x) | Don’t post something stupid | https://www.youtube.com/shorts/lqgsr09z-c4 | id=lqgsr09z-c4
+- 2,600 (2.0x) | Do it anyways | https://www.youtube.com/shorts/Isnx1irefmY | id=Isnx1irefmY
+
+## nik n=15 median=2300
+- 15,000 (6.5x) | From Charlie Morgan's closer to building his own $100k/mo offer | https://www.youtube.com/shorts/dJEI1sfNfQU | id=dJEI1sfNfQU
+- 8,400 (3.7x) | $30.000 in 30 days with 1 high-ticket offer.. (here's how) | https://www.youtube.com/shorts/vO7AD8xRNb8 | id=vO7AD8xRNb8
+- 7,200 (3.1x) | From $0 to $100k/mo with my online biz (my story) | https://www.youtube.com/shorts/yaNf6mp3ni8 | id=yaNf6mp3ni8
+- 5,200 (2.3x) | How to build an excellent service delivery to give your clients results. | https://www.youtube.com/shorts/jQSG86JbOhM | id=jQSG86JbOhM
+- 3,800 (1.7x) | How to make $20k/mo with your online consulting business | https://www.youtube.com/shorts/hDc4u8h5BOc | id=hDc4u8h5BOc
+- 3,400 (1.5x) | How i handle sales objections | https://www.youtube.com/shorts/bL1tWcAwiU0 | id=bL1tWcAwiU0
+- 2,800 (1.2x) | How Andro closed $50.000 in deals with his SMMA | https://www.youtube.com/shorts/n9AjRPqdedI | id=n9AjRPqdedI
+- 2,300 (1.0x) | How to create the right social circle with only 1 decision | https://www.youtube.com/shorts/zj6nfjXpn3g | id=zj6nfjXpn3g
+- 2,200 (1.0x) | How to get clients fastest way possible with SMMA | https://www.youtube.com/shorts/BIKD5MIEmUU | id=BIKD5MIEmUU
+- 2,100 (0.9x) | How discipline scales you from $0 to $100k/mo as a online entrepreneur | https://www.youtube.com/shorts/tH904QZjMkU | id=tH904QZjMkU
+- 1,500 (0.7x) | How to build the best service delivery with a high-ticket product | https://www.youtube.com/shorts/32_h-dGn89c | id=32_h-dGn89c
+- 1,200 (0.5x) | The 3 steps i use to convert people with content | https://www.youtube.com/shorts/jLhJ1rCoBZE | id=jLhJ1rCoBZE
+- 1,200 (0.5x) | From $5k to $30k/mo in 40 days with his SMMA | https://www.youtube.com/shorts/NJbkdQXh8iU | id=NJbkdQXh8iU
+- 1,100 (0.5x) | Give people the information then sell the implementation | https://www.youtube.com/shorts/dsCyqlCKDRo | id=dsCyqlCKDRo
+- 1,000 (0.4x) | Ammer | https://www.youtube.com/shorts/bWy8eTNaxLs | id=bWy8eTNaxLs
+
+## soowei n=205 median=1300
+- 9,300 (7.2x) | closing a $15k deal live | https://www.youtube.com/shorts/1r1c6QsoBmI | id=1r1c6QsoBmI
+- 7,900 (6.1x) | how to get good at sales | https://www.youtube.com/shorts/HLu_cxygZGk | id=HLu_cxygZGk
+- 7,800 (6.0x) | going all in made me $50k/m here's how | https://www.youtube.com/shorts/3uJN58NPX14 | id=3uJN58NPX14
+- 7,400 (5.7x) | making $10k in 30 minutes | https://www.youtube.com/shorts/uKymSHKzkkM | id=uKymSHKzkkM
+- 7,000 (5.4x) | I scaled a $151k/m biz in uni here's how | https://www.youtube.com/shorts/LmsKcljDZ2k | id=LmsKcljDZ2k
+- 6,700 (5.2x) | I scaled to $151k/m whilst still in university here's how | https://www.youtube.com/shorts/s__a8E3wT-8 | id=s__a8E3wT-8
+- 6,100 (4.7x) | how I went from $0 to $3m at 20 years old | https://www.youtube.com/shorts/-BDI3aIDrU0 | id=-BDI3aIDrU0
+- 6,000 (4.6x) | Hiring appointment setters and closers can be super easy #onlinecoaches #onlinesales | https://www.youtube.com/shorts/_-C-QbuhQzI | id=_-C-QbuhQzI
+- 5,300 (4.1x) | This is a game changer #onlinecoach #smma #outsourcing #virtualassistant #entrepreneurship | https://www.youtube.com/shorts/LRrH-dYgnuk | id=LRrH-dYgnuk
+- 5,000 (3.8x) | morning routines are a scam | https://www.youtube.com/shorts/2TdEuti4VzI | id=2TdEuti4VzI
+- 4,900 (3.8x) | 3 daily habits that have changed everything | https://www.youtube.com/shorts/p2mMVbg4h7o | id=p2mMVbg4h7o
+- 4,800 (3.7x) | day in the life of a 20 year old running a $250k/mo business | https://www.youtube.com/shorts/N36zhgrh1yE | id=N36zhgrh1yE
+- 4,800 (3.7x) | $100k m as a 19 year old uni studentshoutout @minolee mp4 for the inspo #entrepreneur #entrepren | https://www.youtube.com/shorts/Fsv94iDH7lY | id=Fsv94iDH7lY
+- 4,600 (3.5x) | I told daniel dalen i built a 7-figure biz and this is what he said | https://www.youtube.com/shorts/BoRENzdXJN8 | id=BoRENzdXJN8
+- 4,500 (3.5x) | being smart is keeping you broke | https://www.youtube.com/shorts/cr6wqqdf5vA | id=cr6wqqdf5vA
+- 4,100 (3.2x) | 14 December 2023 | https://www.youtube.com/shorts/xwlcHh6867w | id=xwlcHh6867w
+- 3,900 (3.0x) | the one perspective shift that changed everything | https://www.youtube.com/shorts/coIQOC57S5M | id=coIQOC57S5M
+- 3,600 (2.8x) | pov you made $100k in a day with 0 ads | https://www.youtube.com/shorts/PLxgUDEqj4Q | id=PLxgUDEqj4Q
+- 3,400 (2.6x) | how I optimise my schedule | https://www.youtube.com/shorts/FvJYWdZrhec | id=FvJYWdZrhec
+- 3,400 (2.6x) | $500 to $11k in less than 30 days | https://www.youtube.com/shorts/E78oOwX6sC4 | id=E78oOwX6sC4
+
+## tim n=9 median=1400
+- 2,800 (2.0x) | $250K+/mo sales process | https://www.youtube.com/shorts/DW07_mLuNtc | id=DW07_mLuNtc
+- 1,800 (1.3x) | selling ai to oil and gas companies #ai | https://www.youtube.com/shorts/RJ7-5ANrx6A | id=RJ7-5ANrx6A
+- 1,600 (1.1x) | share w the bros 📲 | https://www.youtube.com/shorts/CQmc-Hl4Etg | id=CQmc-Hl4Etg
+- 1,600 (1.1x) | real hunger #motivation | https://www.youtube.com/shorts/hPvFFr5_8Bk | id=hPvFFr5_8Bk
+- 1,400 (1.0x) | $40K first month | AI GOLDRUSH #ai #money | https://www.youtube.com/shorts/zHO9It04oYI | id=zHO9It04oYI
+- 1,200 (0.9x) | softwares for ai agency #ai #money #education #motivation | https://www.youtube.com/shorts/mCide5otwmI | id=mCide5otwmI
+- 1,000 (0.7x) | pivoting.. #ai #money #motivation | https://www.youtube.com/shorts/_I86w2vDJgo | id=_I86w2vDJgo
+- 850 (0.6x) | dummies guide to selling ai | https://www.youtube.com/shorts/7R2-DDUWqW0 | id=7R2-DDUWqW0
+- 585 (0.4x) | #money #ai #education | https://www.youtube.com/shorts/OgL-8xfoBHo | id=OgL-8xfoBHo
+
+## tt-hudson n=2199 median=7491
+- 3,800,000 (507.3x) | Strait out of a movie | https://www.tiktok.com/@hudsoncosper/video/7467424300723670302 | id=7467424300723670302
+- 3,500,000 (467.2x) | Money is not real and when you view it this way it comes to you | https://www.tiktok.com/@hudsoncosper/video/7639527551072783647 | id=7639527551072783647
+- 2,100,000 (280.3x) | Go chase your dreams and the girl will chase you | https://www.tiktok.com/@hudsoncosper/video/7468908870077779231 | id=7468908870077779231
+- 2,100,000 (280.3x) | What do you think | https://www.tiktok.com/@hudsoncosper/video/7466682296855186719 | id=7466682296855186719
+- 1,700,000 (226.9x) | This law will change your life. | https://www.tiktok.com/@hudsoncosper/video/7620989928633126175 | id=7620989928633126175
+- 1,600,000 (213.6x) | This law will change your life. | https://www.tiktok.com/@hudsoncosper/video/7645446589380676895 | id=7645446589380676895
+- 1,300,000 (173.5x) | You are already rich, especially if it’s all you think about. Don’t l... | https://www.tiktok.com/@hudsoncosper/video/7452952298554248479 | id=7452952298554248479
+- 1,200,000 (160.2x) | raw reality of how to actually get rich and what it feels like | https://www.tiktok.com/@hudsoncosper/video/7485824227430518046 | id=7485824227430518046
+- 881,300 (117.6x) | pov: you’re a 20 year old millionaire | https://www.tiktok.com/@hudsoncosper/video/7481123938345520415 | id=7481123938345520415
+- 818,600 (109.3x) | Congrats to him | https://www.tiktok.com/@hudsoncosper/video/7677317009780034846 | id=7677317009780034846
+- 813,800 (108.6x) | Old money  | https://www.tiktok.com/@hudsoncosper/video/7646159387890814238 | id=7646159387890814238
+- 759,500 (101.4x) | Especially narcissistic over your goals | https://www.tiktok.com/@hudsoncosper/video/7625444029387377950 | id=7625444029387377950
+- 661,800 (88.3x) | Bob proctor method | https://www.tiktok.com/@hudsoncosper/video/7621015071946214687 | id=7621015071946214687
+- 637,700 (85.1x) | There’s still more to conquer | https://www.tiktok.com/@hudsoncosper/video/7465570890709880094 | id=7465570890709880094
+- 607,900 (81.2x) | Maxxed out every stat | https://www.tiktok.com/@hudsoncosper/video/7576095197235301663 | id=7576095197235301663
+- 592,700 (79.1x) | My mom better get used to nice things when I buy her a car at the end... | https://www.tiktok.com/@hudsoncosper/video/7649167417872059679 | id=7649167417872059679
+- 576,500 (77.0x) | Your mind is the strongest thing you have and it is divine | https://www.tiktok.com/@hudsoncosper/video/7686669779800706335 | id=7686669779800706335
+- 524,700 (70.0x) | Maybe you were just thinking about getting rich and then you saw this... | https://www.tiktok.com/@hudsoncosper/video/7449983642819890463 | id=7449983642819890463
+- 490,200 (65.4x) | Only way to conquer anxiety  | https://www.tiktok.com/@hudsoncosper/video/7626189921044221215 | id=7626189921044221215
+- 488,500 (65.2x) | Music is very strong so use it as a tool | https://www.tiktok.com/@hudsoncosper/video/7639149219412053279 | id=7639149219412053279
+
+## tt-luke n=320 median=2758
+- 1,200,000 (435.1x) | BMW gang | https://www.tiktok.com/@lukealexxander/video/6808620772710452486 | id=6808620772710452486
+- 497,800 (180.5x) | #duet with @kenzie_joering0 okay but why is everyone hating on my car :( | https://www.tiktok.com/@lukealexxander/video/6808906893688409349 | id=6808906893688409349
+- 425,800 (154.4x) | Get some rich friends  | https://www.tiktok.com/@lukealexxander/video/7379281914374393131 | id=7379281914374393131
+- 364,600 (132.2x) | Life changes fast #millionaire #entrepreneur #tate #andrewtate #minions | https://www.tiktok.com/@lukealexxander/video/7117803148546166058 | id=7117803148546166058
+- 308,300 (111.8x) | Airplane had nice timing | https://www.tiktok.com/@lukealexxander/video/7048359484116241710 | id=7048359484116241710
+- 286,600 (103.9x) | Happens fast guys #life #lukealexander  | https://www.tiktok.com/@lukealexxander/video/7178719225308040490 | id=7178719225308040490
+- 193,400 (70.1x) | How to actually be good at sales  | https://www.tiktok.com/@lukealexxander/video/7242100813181668654 | id=7242100813181668654
+- 189,300 (68.6x) | Young kings take notes 🥷🏽 | https://www.tiktok.com/@lukealexxander/video/7133018634149973290 | id=7133018634149973290
+- 171,800 (62.3x) | $10m by 25 #fyp #kobe #miami #business #entrepreneur #sales | https://www.tiktok.com/@lukealexxander/video/7041319123594333446 | id=7041319123594333446
+- 159,300 (57.8x) | Ultra people wild #ultra | https://www.tiktok.com/@lukealexxander/video/7079174344965950763 | id=7079174344965950763
+- 157,500 (57.1x) | Achilles #travel #millionaire #topg #lukealexander | https://www.tiktok.com/@lukealexxander/video/7123202522021367083 | id=7123202522021367083
+- 86,500 (31.4x) | Don’t scroll past this just because it isn’t flashy. This is how it w... | https://www.tiktok.com/@lukealexxander/video/7178155466462334254 | id=7178155466462334254
+- 71,100 (25.8x) | Appointment setting is the way G #appointmentsetting  | https://www.tiktok.com/@lukealexxander/video/7179627510097857834 | id=7179627510097857834
+- 68,000 (24.7x) | Dont limit yourself. Be everything #lukealexander #tate #topg #cobrat... | https://www.tiktok.com/@lukealexxander/video/7125861334461320490 | id=7125861334461320490
+- 54,100 (19.6x) | #stitch with @maryrenee_w I’m sorry  | https://www.tiktok.com/@lukealexxander/video/7199826248476921131 | id=7199826248476921131
+- 53,600 (19.4x) |  | https://www.tiktok.com/@lukealexxander/video/7257481682444455211 | id=7257481682444455211
+- 46,800 (17.0x) | Facts #relationship #lukealexander | https://www.tiktok.com/@lukealexxander/video/7122495769739037998 | id=7122495769739037998
+- 38,900 (14.1x) | Day in the life on a yacht in miami  | https://www.tiktok.com/@lukealexxander/video/7365608722032266539 | id=7365608722032266539
+- 35,900 (13.0x) | Greece is dope #greece #entrepreneur #topg | https://www.tiktok.com/@lukealexxander/video/7122494649935170862 | id=7122494649935170862
+- 33,100 (12.0x) | Gotta earn it 🥷🏽 | https://www.tiktok.com/@lukealexxander/video/7133673404309458222 | id=7133673404309458222

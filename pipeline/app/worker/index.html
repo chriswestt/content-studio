@@ -1,0 +1,626 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Content Studio · AIOB</title>
+<link rel="icon" href="/assets/icon-green.png">
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<style>
+/* Content Studio, AIOB brand. Layout after Aceternity "Sidebar", progress after 21st.dev "Agent Plan" (refs in app/design-refs/). */
+/* AIOB palette, from the AIOB website (sites/chriswestofficial/src/app/globals.css): white, greens #014421 / #013719 / #087a42 / #11894c / #1ea65a / #dbffe9,
+   washes #f7faf5 #f2f7f2 #eef2eb, lines #e3e8df #dcece1, ink #151614, muted #666a62 / #3f443d, star orange #f16b1d. Red for failures is not a brand colour (functional only). */
+:root{--side:#014421;--acc:#014421;--acc2:#013719;--g1:#087a42;--g2:#11894c;--g3:#1ea65a;--mint:#dbffe9;--on:#ffffff;
+ --ink:#f7faf5;--panel:#ffffff;--card:#ffffff;--card2:#f2f7f2;--line:#e3e8df;--line2:#dcece1;--txt:#151614;--mut:#666a62;--dim:#a9b0a4;
+ --ok:#087a42;--run:#1ea65a;--warn:#f16b1d;--bad:#c93c3c;--r:14px}
+.sb,.mob,.mtop{--txt:#ffffff;--mut:#dbffe9b8;--card:#ffffff1f;--dim:#dbffe980}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--txt);font:15px/1.5 NHD,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;display:flex;overflow:hidden;background:var(--side)}
+a{color:inherit}button,select,input,textarea{font:inherit}
+svg.i{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ---- sidebar (hover-expanding, 64 -> 248px) ---- */
+.sb{width:64px;flex-shrink:0;height:100%;padding:18px 12px;display:flex;flex-direction:column;justify-content:space-between;transition:width .28s cubic-bezier(.2,.8,.2,1);overflow:hidden;z-index:20;background:var(--side);color:var(--txt)}
+.sb:hover,.sb.pin{width:248px}
+.logo{display:flex;align-items:center;gap:12px;height:36px;padding:0 6px;margin-bottom:26px;text-decoration:none;white-space:nowrap}
+.logo img.ic{height:22px;width:auto;flex-shrink:0}.logo .wm{display:flex;flex-direction:column;line-height:1.05;opacity:0;transition:opacity .2s}
+.logo .wm b{font-weight:700;font-size:15px;letter-spacing:.02em}.logo .wm i{font-weight:100;font-size:13px;color:var(--mut)}
+.sb:hover .logo .wm,.sb.pin .logo .wm,.mob .logo .wm{opacity:1}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a,.sbfoot a{display:flex;align-items:center;gap:14px;padding:10px 11px;border-radius:10px;color:var(--mut);text-decoration:none;cursor:pointer;white-space:nowrap;position:relative}
+.nav a span,.sbfoot span.l{opacity:0;transition:opacity .18s,transform .15s}.sb:hover .nav a span,.sb.pin .nav a span,.sb:hover .sbfoot span.l,.sb.pin .sbfoot span.l{opacity:1}
+.nav a:hover{color:var(--txt)}.nav a:hover span{transform:translateX(3px)}
+.nav a.on{color:var(--txt);background:var(--card)}.nav a .badge{position:absolute;left:30px;top:6px;min-width:16px;height:16px;border-radius:8px;background:var(--mint);color:var(--acc);font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px;opacity:1!important;transform:none!important}
+.sb:hover .nav a .badge,.sb.pin .nav a .badge,.mob .nav a .badge{left:auto;right:10px;top:12px}
+.sbfoot{display:flex;flex-direction:column;gap:2px}.dot{width:9px;height:9px;border-radius:50%;margin:0 4.5px;flex-shrink:0;background:var(--dim)}.dot.on{background:var(--g3);box-shadow:0 0 0 4px #1ea65a40}.dot.off{background:var(--bad)}.dot.re{background:var(--warn)}
+.sbfoot .st{display:flex;align-items:center;gap:14px;padding:10px 11px;color:var(--mut);font-size:13px;white-space:nowrap}
+/* ---- main panel (rounded top-left, like the demo Dashboard) ---- */
+.shell{flex:1;display:flex;min-width:0;padding-top:10px}
+.panel{flex:1;min-width:0;background:var(--panel);border:1px solid #ffffff22;border-right:0;border-bottom:0;border-top-left-radius:22px;overflow-y:auto;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 40px 80px}
+.mtop{display:none}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}h1 em,h2 em{font-weight:100;font-style:italic;color:var(--acc)}
+h2{font-size:20px;margin:0;font-weight:700}h3{font-size:15px;margin:0 0 10px;font-weight:700}
+.sub{color:var(--mut);font-size:14px;margin:0 0 22px;font-weight:400}.mut{color:var(--mut)}.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.sec{margin-top:34px}.sech{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}.sech .mut{font-size:13px}
+.hide{display:none!important}
+/* controls */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid transparent;background:var(--acc);color:var(--on);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}.btn:hover{background:var(--acc2)}
+.btn.g{background:var(--card);color:var(--txt);border-color:var(--line)}.btn.g:hover{background:var(--card2)}.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}.btn:disabled{opacity:.35;cursor:default}
+.btn.g:hover{border-color:var(--g2)}
+select,input[type=text],textarea{background:var(--card);border:1px solid var(--line2);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:500;outline:none}
+select:focus,textarea:focus,input:focus{border-color:var(--g2);box-shadow:0 0 0 3px #11894c22}
+.seg{display:inline-flex;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--mut);padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:700;font-size:14px}.seg button.on{background:var(--acc);color:var(--on)}
+.field{display:flex;flex-direction:column;gap:6px}.field>label{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.chk{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;cursor:pointer;white-space:nowrap}.chk input{accent-color:var(--acc);width:16px;height:16px}
+.opts{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.hint{font-size:13px;color:var(--mut);margin-top:10px;min-height:20px}
+/* style picker: two groups of plain-English cards */
+#styles{margin-top:20px;display:flex;flex-direction:column;gap:16px}.sgrp .lbl{margin:0 0 8px}.sgrp.dim{opacity:.45}.sgrp.dim:hover{opacity:.8}
+.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.sc{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:border-color .15s,background .15s;text-align:left;color:var(--txt)}
+.sc:hover{border-color:var(--g2)}.sc.on{border-color:var(--acc);background:var(--card2);box-shadow:inset 0 0 0 1px var(--acc)}
+.sc .pv{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#101511}.sc .ph{display:grid;place-items:center;align-content:center;gap:6px;background:linear-gradient(160deg,#f2f7f2,#dbffe9);color:var(--acc)}.sc .ph svg{width:30px;height:30px;stroke-width:1.5}.sc .ph em{font-weight:100;font-style:italic;font-size:15px}
+.sc .sx{display:block;padding:9px 11px 11px}.sc.on .sx{background:var(--card2)}.sc.on{transform:translateY(-1px)}
+.sc b{display:block;font-size:14px}.sc small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:12.5px;line-height:1.35;margin-top:2px;font-weight:300}
+.plan.compact .steps{display:none}.plan.compact.open .steps{display:block}
+/* drop zone */
+#drop{margin-top:0;border:1.5px dashed var(--line2);border-radius:18px;padding:44px 20px;text-align:center;cursor:pointer;transition:.18s;background:var(--ink)}
+#drop:hover,#drop.hov{border-color:var(--acc);background:var(--card2)}#drop .big{font-size:22px;font-weight:700}#drop .big em{font-weight:100;font-style:italic}
+#drop svg.i{width:30px;height:30px;color:var(--mut);margin-bottom:10px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row.sp{justify-content:space-between}
+/* ---- agent-plan style progress ---- */
+.plans{display:flex;flex-direction:column;gap:12px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;animation:rise .25s ease both}
+.plan .ph{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}.plan .ph .t{font-weight:700}.plan .ph .meta{margin-left:auto;display:flex;align-items:center;gap:10px}
+.plan .steps{padding:2px 16px 14px 25px;position:relative}
+.plan .steps:before{content:"";position:absolute;left:24px;top:2px;bottom:22px;border-left:1.5px dashed var(--line2)}
+.step{display:flex;gap:12px;align-items:flex-start;padding:6px 0;position:relative;animation:rise .25s ease both}
+.step .ico{background:var(--card);border-radius:50%;line-height:0;position:relative;z-index:1}
+.step .nm{font-size:14px}.step .ds{font-size:12.5px;color:var(--mut);margin-top:1px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(720px,70vw)}
+.step.pending .nm{color:var(--dim)}.step.completed .nm{color:var(--mut)}
+.s-completed{color:var(--ok)}.s-in-progress{color:var(--run)}.s-need-help{color:var(--warn)}.s-failed{color:var(--bad)}.s-pending{color:var(--dim)}
+.s-in-progress svg{animation:spin 2.4s linear infinite}
+.pill{font-size:11.5px;padding:3px 9px;border-radius:20px;background:var(--card2);color:var(--mut);font-weight:700;white-space:nowrap;border:1px solid var(--line)}
+.pill.completed{color:var(--ok);background:#11894c14;border-color:#11894c33}.pill.in-progress{color:var(--acc);background:var(--mint);border-color:#1ea65a55}
+.pill.failed{color:var(--bad);background:#c93c3c12;border-color:#c93c3c33}.pill.need-help{color:var(--warn);background:#f16b1d12;border-color:#f16b1d33}
+.stg{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}.stg-h{display:flex;align-items:center;gap:10px}.stg-h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stg .bar{width:100%}.stg .row{margin-top:10px}.stg.ready{border-color:var(--g3)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px;width:min(420px,60vw)}.bar i{display:block;height:100%;background:var(--run);width:0;transition:width .3s}
+@keyframes rise{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}
+/* ---- finished groups ---- */
+.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.gh{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none}.gh .t{font-weight:700;font-size:16px}.gh .t em{font-weight:100;font-style:italic;color:var(--mut)}
+.gh .meta{margin-left:auto;display:flex;gap:10px;align-items:center;color:var(--mut);font-size:13px}.chev{transition:transform .2s;color:var(--mut)}.open>.gh .chev,.plan.open .chev{transform:rotate(180deg)}
+.gb{display:none;padding:0 18px 18px}.open>.gb{display:block;animation:rise .2s ease both}
+.lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin:14px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}.grid.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.tile{position:relative;border-radius:12px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:9/16;border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.grid.wide .tile{aspect-ratio:16/9}.tile:hover{transform:translateY(-2px);border-color:var(--mut)}
+.tile video,.tile img{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 9px;background:linear-gradient(transparent,#101511e6);color:#fff;font-size:13px;font-weight:700;line-height:1.25}
+.tile .cap small{display:block;font-weight:500;color:#dbffe9cc;font-size:11.5px;margin-top:2px}
+.tile .tag{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--acc);color:#fff}
+.tile .sc{position:absolute;top:8px;right:8px;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;background:#ffffffe6;color:var(--acc)}
+.empty{padding:36px;text-align:center;color:var(--mut);border:1px dashed var(--line2);border-radius:var(--r)}
+.extras{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.err{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--bad);margin-top:8px}
+/* ---- Export All to Desktop (2026-12-09) ---- */
+#recentsec .sech{align-items:center;flex-wrap:wrap}
+.xhead{margin-left:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.grp>.xmsg{margin:0 18px 14px}.gh .xbtn{flex-shrink:0}
+.xmsg{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:-2px 0 14px;padding:11px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);font-size:14px;line-height:1.45}
+.xmsg.ok{border-color:#1ea65a55;background:var(--mint);color:var(--acc)}.xmsg.bad{border-color:#c93c3c33;background:#c93c3c12;color:var(--bad)}
+.xmsg .xt{flex:1 1 240px;min-width:0}.xmsg .xn{color:var(--mut);font-size:12.5px;font-weight:500;word-break:break-all}.xmsg.ok .xt svg.i{vertical-align:-3px;margin-right:2px}
+.xmsg .bar{display:block;flex:1 1 100%;width:auto;margin:6px 0 0}.xmsg .xa{display:flex;gap:14px;font-size:13px}.xmsg a{cursor:pointer;text-decoration:underline;font-weight:700}
+.xcard{max-width:460px;width:100%;padding:26px;box-shadow:0 18px 60px #0b1f1426}.xcard h2{margin-bottom:8px}.xcard p{margin:0 0 10px;color:var(--mut);font-weight:400;font-size:14.5px}.xcard .row{margin-top:18px;display:flex;gap:10px}
+/* ---- YouTube package rows ---- */
+.yt{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.yt>.gh{padding:11px 16px}.yt>.gh .t{font-size:14.5px}.yt>.gh .t b{font-weight:500;color:var(--mut)}.ytth{width:64px;height:36px;border-radius:5px;object-fit:cover;background:#000;flex-shrink:0}
+.titles{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}.titles li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.titles li b{display:block;font-size:15.5px}.titles li small{color:var(--mut);font-weight:400}.titles li.pick{border-color:var(--ok)}.titles li.pick b:after{content:"PICK";font-size:10px;margin-left:8px;color:var(--ok);vertical-align:2px}
+.ref{border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}.ref img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ref .rb{padding:8px 10px;font-size:12.5px;line-height:1.3}.ref .rb b{display:block;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ref .rb span{color:var(--mut)}
+.x{color:var(--g1);font-weight:700}
+.acc{border-top:1px solid var(--line)}.acc>.gh{padding:11px 0}.acc>.gh .t{font-size:14px}.acc>.gb{padding:0 0 14px}
+.md{line-height:1.65;font-weight:300;font-size:14.5px}.md h1{font-size:22px}.md h2{font-size:18px;margin-top:1.4em}.md h3{font-size:15px;margin-top:1.2em}.md strong{font-weight:700}
+.md table{border-collapse:collapse;margin:10px 0;font-size:13.5px}.md td,.md th{border:1px solid var(--line);padding:6px 9px}.md code{background:var(--card2);padding:1px 5px;border-radius:4px}.md a{color:var(--run)}
+.md blockquote{border-left:2px solid var(--line2);margin:0;padding-left:14px;color:var(--mut)}
+/* ---- scripts & reels ---- */
+.srow>.gh .date{font-size:12px;color:var(--mut);background:var(--card2);padding:2px 8px;border-radius:6px}
+.reelg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.reel{border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;display:block;transition:transform .15s}.reel:hover{transform:translateY(-2px)}
+.reel .im{position:relative;aspect-ratio:9/16;background:#000}.reel img{width:100%;height:100%;object-fit:cover}.reel .big{position:absolute;left:10px;bottom:8px;font-size:20px;font-weight:700;color:#fff;text-shadow:0 1px 8px #000}
+.reel .big small{display:block;font-size:11px;font-weight:500;color:#dbffe9}.reel .kw{position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:var(--warn);color:#fff;padding:2px 6px;border-radius:5px}
+.reel .rb{padding:9px 10px;font-size:12px;color:var(--mut);line-height:1.35}.reel .rb .c{color:var(--txt);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px;font-weight:500}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+/* ---- modal player / lightbox ---- */
+.modal{position:fixed;inset:0;background:#f7faf5f2;backdrop-filter:blur(10px);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.mbox{display:flex;gap:24px;max-width:1100px;width:100%;max-height:100%;align-items:center;justify-content:center}
+.mbox video,.mbox img{max-height:86vh;max-width:min(100%,1000px);border-radius:14px;background:#000}.mbox video.v{max-width:min(56vh,100%)}
+.mside{width:320px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}.mside h2{font-size:22px}.mside .q{color:var(--mut);font-size:14px;font-weight:400}
+.mnav{position:fixed;top:50%;transform:translateY(-50%);background:var(--card);border:1px solid var(--line2);color:var(--txt);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;z-index:2}.mnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}.mnav.l{left:16px}.mnav.r{right:16px}.mnav[disabled]{opacity:.3;pointer-events:none}.mcount{font-size:13px;color:var(--mut)}
+.mclose{position:fixed;top:18px;right:20px;background:var(--card);border:1px solid var(--line2);color:var(--txt);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+@media (max-width:900px){.mbox{flex-direction:column;overflow:auto}.mside{width:100%}.mbox video,.mbox img{max-height:62vh}}
+/* ---- mobile: slide-in sidebar ---- */
+@media (max-width:768px){
+ body{flex-direction:column}.sb{display:none}.shell{padding-top:0}.panel{border-radius:0;border:0}.wrap{padding:20px 16px 60px}
+ .mtop{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--side)}.mtop img{height:20px}
+ .mob{position:fixed;inset:0;background:var(--side);color:var(--txt);z-index:90;padding:28px;display:flex;flex-direction:column;justify-content:space-between;animation:slide .3s ease both}
+ .mob .nav a span{opacity:1}.mob .sbfoot span.l{opacity:1}@keyframes slide{from{transform:translateX(-100%);opacity:0}}
+ .grid{grid-template-columns:repeat(2,1fr)}.scards{grid-template-columns:repeat(2,1fr)}.sc small{font-size:11.5px}.grid.wide{grid-template-columns:1fr}h1{font-size:26px}
+}
+
+/* ---- upload thumbnails (2026-12-10, Engineer 2): a frame ~1 s into each uploaded source video ---- */
+.uth{width:64px;height:40px;border-radius:6px;object-fit:cover;background:#0d1410;flex-shrink:0;display:block}
+.uth.none{background:linear-gradient(160deg,#eef3ee,#dde6de)}
+.stg-b{display:flex;gap:14px;align-items:flex-start}.stg-b .stg-m{flex:1;min-width:0}.stg .uth.big{width:150px;height:86px;border-radius:9px}
+#prev{display:none}
+.uplbl{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.upgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px;max-height:330px;overflow:auto;padding:3px}
+.upc{border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:#fff;text-align:left;padding:0;font:inherit;color:inherit;display:block;transition:box-shadow .15s,border-color .15s}
+.upc:hover{border-color:#9fb8a6}.upc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.upc.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.upc .tw{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#0d1410}
+.upc .tw img{width:100%;height:100%;object-fit:cover;display:block}
+.upc .tw .ph{position:absolute;inset:0;display:grid;place-items:center;color:#8fa394;font-size:11px}
+.upc .nm{display:block;padding:6px 8px 1px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upc .ms{display:block;padding:0 8px 7px;font-size:11.5px;color:var(--mut)}
+@media (max-width:768px){.upgrid{grid-template-columns:repeat(2,1fr);max-height:300px}.stg .uth.big{width:104px;height:60px}.uth{width:52px;height:34px}.plan .ph,.grp .gh{gap:9px}
+ .stg-h{flex-wrap:wrap;row-gap:4px}.stg-h b{flex:1 1 55%;min-width:55%}
+ .grp .gh{flex-wrap:wrap;row-gap:6px}.grp .gh .t{flex:1 1 45%;min-width:0}.grp .gh .meta{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}}
+</style></head><body>
+<aside class="sb" id="sb">
+ <div>
+  <a class="logo" data-t="studio"><img class="ic" src="/assets/icon-white.png" alt="AIOB"><div class="wm"><b>CONTENT STUDIO</b><i>AIOB · Chris West</i></div></a>
+  <nav class="nav" id="nav"></nav>
+ </div>
+ <div class="sbfoot"><div class="st"><span class="dot" id="dot"></span><span class="l" id="boxl">Checking the box…</span></div>
+  <a href="/logout"><svg class="i"><use href="#i-out"/></svg><span class="l">Sign out</span></a></div>
+</aside>
+<div class="mtop"><img src="/assets/wordmark-white.png" alt="AIOB"><a onclick="mobile(true)"><svg class="i" style="width:24px;height:24px"><use href="#i-menu"/></svg></a></div>
+<div class="shell"><div class="panel" id="panel"><div class="wrap">
+
+<!-- ============ NEW EDIT ============ -->
+<section id="studio">
+ <h1>Drop a video. <em>Get it edited.</em></h1>
+ <p class="sub">Drop the file, then check the settings underneath (they are remembered). Any size: multi-GB long-form uploads in pieces and retries if the connection drops.</p>
+ <div class="card">
+  <div id="drop"><svg class="i"><use href="#i-up"/></svg><div class="big">Drag a video here <em>or click</em></div><div class="mut small" id="dropsub">It uploads now. Nothing starts until you press <b>Start editing</b>.</div><input id="fi" type="file" accept="video/*" class="hide"></div>
+  <div id="staged" class="hide"></div>
+  <div class="row sp" style="margin-top:12px">
+   <div style="width:100%"><div class="uplbl"><span class="mut small">Or re-use an earlier upload</span><span class="mut small" id="prevcount"></span></div><select id="prev" aria-hidden="true" tabindex="-1"><option value="">Choose…</option></select><div class="upgrid" id="prevgrid" role="listbox" aria-label="Earlier uploads"></div></div>
+  </div>
+  <div class="lbl" style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">Settings for this video</div>
+  <div class="opts">
+   <div class="field"><label>What to make</label><div class="seg" id="kind"><button data-k="clips" class="on">Find clips</button><button data-k="reel">One reel</button><button data-k="longform">Long-form</button></div></div>
+   <div class="field" id="f_aspect"><label>Aspect ratio</label><div class="seg" id="aspect"><button data-a="9:16" class="on">9:16</button><button data-a="16:9">16:9</button><button data-a="1:1">1:1</button></div></div>
+   <div class="field" id="f_n"><label>Clips to find</label><select id="o_n"><option>3</option><option selected>6</option><option>10</option></select></div>
+   <label class="chk" id="f_hook"><input type="checkbox" id="o_hook" checked> Pull a hook to the front</label>
+  </div>
+  <div id="styles"></div>
+  <div class="hint" id="stylehint"></div>
+ </div>
+ <div class="sec" id="livesec"><div class="sech"><h2>In <em>progress</em></h2><span class="mut" id="livecount"></span></div><div class="plans" id="live"></div></div>
+ <div class="sec" id="recentsec"><div class="sech"><h2>Just <em>finished</em></h2><div class="xhead"><a class="mut small" style="cursor:pointer" onclick="tab('finished')">See everything →</a><button type="button" class="btn g sm xbtn" id="xrecent" onclick="exportRecent()" title="Save this job's finished videos into one new folder on your Desktop"><svg class="i"><use href="#i-dl"/></svg><span class="xbl">Export to Desktop</span></button></div></div><div class="xmsg hide" id="xmsg-recent" role="status" aria-live="polite"></div><div id="recent"></div></div>
+</section>
+
+<!-- ============ FINISHED ============ -->
+<section id="finished" class="hide">
+ <h1>Finished</h1> <p class="sub">Every job, with its videos right there. Hover to play, click to watch and download.</p>
+ <div class="plans" id="flive" style="margin-bottom:14px"></div>
+ <div id="flist"></div>
+</section>
+
+<!-- ============ YOUTUBE ============ -->
+<section id="youtube" class="hide">
+ <h1>YouTube <em>packages</em></h1><p class="sub">Give an idea, or ask for ideas. I study outlier videos, then write titles, the 30-second intro, section bullets, a description and thumbnail drafts from your real footage. ~5-10 min.</p>
+ <div class="card"><textarea id="idea" rows="2" style="width:100%;resize:vertical" placeholder="e.g. How I'd start an AI business from zero in 2026"></textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="ytgo">Build package</button><button class="btn g" id="ytideas">Give me ideas</button><span class="mut small" id="ytmsg"></span></div></div>
+ <div class="plans sec" id="ytlive" style="margin-top:16px"></div>
+ <div class="sec" style="margin-top:22px" id="ytlist"></div>
+</section>
+
+<!-- ============ SCRIPTS ============ -->
+<section id="scripts" class="hide"><h1>Reel <em>scripts</em></h1><p class="sub">Written every morning at 8am from the accordion plan and what's working. Click one to read it.</p><div id="slist"></div></section>
+
+<!-- ============ TOP REELS ============ -->
+<section id="reels" class="hide"><h1>Top <em>reels</em></h1><p class="sub" id="rsub"></p>
+ <div class="row" style="margin-bottom:16px"><select id="rsort"><option value="views">Views</option><option value="shares">Shares</option><option value="saves">Saves</option><option value="comments">Comments</option><option value="likes">Likes</option><option value="watch_s">Avg watch time</option></select>
+ <select id="rdays"><option value="0">All time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+ <label class="chk"><input type="checkbox" id="rnokw"> Hide "comment KEYWORD" reels</label><button class="btn g sm" id="rref" style="margin-left:auto">Refresh from Instagram</button></div>
+ <div class="reelg" id="rgrid"></div></section>
+</div></div></div>
+<div id="modal"></div><div id="mobnav"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-run" viewBox="0 0 24 24"><path d="M10.1 2.18a9.93 9.93 0 0 1 3.8 0"/><path d="M17.6 3.71a9.95 9.95 0 0 1 2.69 2.7"/><path d="M21.82 10.1a9.93 9.93 0 0 1 0 3.8"/><path d="M20.29 17.6a9.95 9.95 0 0 1-2.7 2.69"/><path d="M13.9 21.82a9.94 9.94 0 0 1-3.8 0"/><path d="M6.4 20.29a9.95 9.95 0 0 1-2.69-2.7"/><path d="M2.18 13.9a9.93 9.93 0 0 1 0-3.8"/><path d="M3.71 6.4a9.95 9.95 0 0 1 2.7-2.69"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+<symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-wait" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></symbol>
+</defs></svg>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(id,cls='')=>`<svg class="i ${cls}"><use href="#i-${id}"/></svg>`;
+const api=async(u,o)=>{const r=await fetch(u,o);if(r.status==401){location='/login';throw 'login'}return r.json()};
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const CACHE={};const getJSON=async u=>CACHE[u]??=fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);const getText=async u=>CACHE[u]??=fetch(u).then(r=>r.ok?r.text():'').catch(()=>'');
+let ST=null,TAB='studio',KIND='clips',FILE=null,REELS=null,UP=null;const OPEN=new Set(JSON.parse(localStorage.csOpen||'[]')),CLOSED=new Set(JSON.parse(localStorage.csClosed||'[]'));
+
+// Creator Skill Pack styles. Ids are internal (pack-edit STYLES); Chris sees only the plain names. "" = the old plain renderers.
+// Public copy: the Creator Skill Pack styles were removed (not ours to redistribute). Our own styles stay.
+const SHORT=[["ads-reel","Ads","Direct-response ad: glass hook word, ruthless cut, red key words, pop-in icons, neon proof frames, hard-cut CTA."],
+ ["side-head-captions","Side head","Clean cut, then one small word at a time in the blank space beside your head, never over your face."],
+ ["","Plain cut","Silences and mistakes cut, simple captions, no graphics."]];
+const LONG=[["","Clean cut","Retakes and dead air removed, frame kept. Gives the video plus an EDL and cut list."]];
+const STYLES=[...SHORT,...LONG.filter(x=>x[0])];
+let STYLE={short:localStorage.csStyle??'side-head-captions',long:localStorage.csLStyle??''},ASPECT='9:16';
+const NOAR=['lesson-doc-builder'];if(!SHORT.some(x=>x[0]==STYLE.short))STYLE.short='side-head-captions';if(!LONG.some(x=>x[0]==STYLE.long))STYLE.long='';const SNAME=v=>(STYLES.find(s=>s[0]==v)||[0,v])[1];
+
+// ---------- names: never show raw filenames ----------
+const pretty=s=>{s=String(s||'').split('/').pop().replace(/\.[a-z0-9]{2,4}$/i,'').replace(/^r2_[0-9a-f]{6,}_/,'').replace(/^[0-9a-f]{12}_/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+ return s.replace(/\b\w/g,c=>c.toUpperCase())};
+const VERB={clips:'Clipped',reel:'Edited',longform:'Long-form edit',styleclips:'Styled clips',youtube:'YouTube package',perf:'Instagram refresh'};
+const jobName=j=>j.kind=='perf'?'Instagram stats refresh':j.kind=='youtube'?(j.options?.idea=='ideas'?'Video ideas':j.options?.idea||j.label):pretty(j.label)||VERB[j.kind];
+const ago=t=>{const s=Date.now()/1000-t;return s<90?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':new Date(t*1000).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+const fmt=s=>(s=Math.round(s),s<60?s+'s':s<3600?Math.floor(s/60)+'m '+(s%60)+'s':Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m');
+// running jobs: time since the job started, counted here, so a late or missing box heartbeat can't freeze the timer
+const elOf=j=>j.status=='running'&&j.started?Math.max(0,Date.now()/1000-j.started):j.elapsed;
+
+// ---------- nav (sidebar + mobile) ----------
+const NAV=[['studio','up','New edit'],['finished','film','Finished'],['youtube','yt','YouTube packages'],['scripts','doc','Reel scripts'],['reels','trend','Top reels']];
+function navHTML(){const n=ST?activeJobs().length:0;return NAV.map(([t,i,l])=>`<a data-t="${t}" class="${t==TAB?'on':''}" onclick="tab('${t}')">${ic(i)}<span>${l}</span>${t=='finished'&&n?`<em class="badge">${n}</em>`:''}</a>`).join('')}
+function drawNav(){$('#nav').innerHTML=navHTML();if($('#mobnav .nav'))$('#mobnav .nav').innerHTML=navHTML()}
+function mobile(on){$('#mobnav').innerHTML=on?`<div class="mob"><div><a class="logo"><img class="ic" src="/assets/icon-white.png"><div class="wm"><b>CONTENT STUDIO</b><i>AIOB · Chris West</i></div></a><nav class="nav">${navHTML()}</nav></div>
+ <div class="sbfoot"><a href="/logout">${ic('out')}<span class="l">Sign out</span></a></div><a class="mclose" onclick="mobile(false)">${ic('x')}</a></div>`:''}
+function tab(t){TAB=t;mobile(false);$$('.wrap>section').forEach(s=>s.classList.toggle('hide',s.id!=t));drawNav();$('#panel').scrollTop=0;if(t=='reels')loadReels();render()}
+$('.logo').onclick=()=>tab('studio');
+
+// ---------- options at the drop stage ----------
+const curStyle=()=>KIND=='longform'?STYLE.long:STYLE.short;
+// preview stills: frames of our own styles (ads-reel, side-head-captions), 300x400 webp in /assets/
+function cards(list,grp){const sel=grp=='long'?STYLE.long:STYLE.short;return list.map(x=>`<button class="sc ${x[0]==sel?'on':''}" onclick="pickStyle('${grp}','${x[0]}')">${x[0]?`<img class="pv" src="/assets/style-${x[0]}.webp" alt="" loading="lazy">`:`<span class="pv ph">${ic('film')}<em>${grp=='long'?'Straight cut':'No graphics'}</em></span>`}<span class="sx"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span></button>`).join('')}
+function drawStyles(){const lg=KIND=='longform';$('#styles').innerHTML=`<div class="sgrp ${lg?'dim':''}"><div class="lbl">Short form${lg?' · for clips and reels':''}</div><div class="scards">${cards(SHORT,'short')}</div></div>
+ <div class="sgrp ${lg?'':'dim'}"><div class="lbl">Long form and clips${lg?'':' · for full YouTube videos and calls'}</div><div class="scards">${cards(LONG,'long')}</div></div>`}
+function pickStyle(g,v){if(g=='long'){STYLE.long=v;localStorage.csLStyle=v;if(KIND!='longform')return setKind('longform')}else{STYLE.short=v;localStorage.csStyle=v;if(KIND=='longform')return setKind('clips')}setKind(KIND,true)}
+function setAspect(a){ASPECT=a;$$('#aspect button').forEach(b=>b.classList.toggle('on',b.dataset.a==a))}
+function setKind(k,keep){if(k!=KIND&&!keep)setAspect(k=='longform'?'16:9':'9:16');else if(!keep&&!ASPECT)setAspect('9:16');KIND=k;$$('#kind button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));const st=curStyle();
+ $('#f_n').classList.toggle('hide',k!='clips');$('#f_hook').classList.toggle('hide',k!='clips');$('#f_aspect').classList.toggle('hide',NOAR.includes(st));drawStyles();localStorage.csKind=k;drawStage();
+ const s=STYLES.find(x=>x[0]==st);const ar=` in ${ASPECT}`;$('#stylehint').innerHTML=st=='lesson-doc-builder'&&k=='longform'?'Builds the on-screen <b>Lesson Document</b> from what you say in the video (PDF + web page). No video edit.':st=='youtube-clips'&&k!='longform'?`Takes the whole long video and returns ranked clips in the <b>YouTube Clips</b> style${ar}. Long videos can take a few hours.`:k=='longform'?(st?`Edits the full video in the <b>${esc(s[1])}</b> style${ar}. Long edits can take a few hours.`:`Cuts retakes and dead air${ar}. Gives the final video plus an EDL and cut list.`):
+  k=='clips'?(st?`Finds the strongest moments, cuts them hook-first, then edits <b>every</b> clip in the <b>${esc(s[1])}</b> style${ar}. About 20-25 min per clip.`:`Finds the strongest moments and renders plain captioned clips${ar}.`):
+  (st?`Edits the take in the <b>${esc(s[1])}</b> style${ar}.`:`Cuts silences and mistakes, −14 LUFS, simple captions${ar}.`)}
+$$('#kind button').forEach(b=>b.onclick=()=>setKind(b.dataset.k));$$('#aspect button').forEach(b=>b.onclick=()=>{setAspect(b.dataset.a);setKind(KIND,true)});KIND='';setKind(['clips','reel','longform'].includes(localStorage.csKind)?localStorage.csKind:'clips');
+function opts(){const o={},st=curStyle();if(KIND=='clips'){o.n=+$('#o_n').value;o.hook=$('#o_hook').checked}if(KIND=='reel'&&!st){o.captions='bold-pop';o.cuts=true}
+ if(st)o.style=st;if(!NOAR.includes(st))o.aspect=ASPECT;return o}
+
+
+// ---------- upload thumbnails (2026-12-10, Engineer 2; Chris: "show a thumbnail, a frame from the video") ----------
+// At upload the browser grabs a frame ~1 s in (video element + canvas) and stores it as uploads/<id>/thumb.jpg in the same private bucket.
+// Earlier uploads get theirs from a one-time box backfill (ffmpeg). A thumbnail is only a convenience: any failure here never affects the upload.
+const THUMB_LOCAL={},THUMB_MISS=new Set();   // THUMB_LOCAL: upload key -> object URL of the frame made in this tab
+const thumbId=key=>String(key||'').split('/')[1]||'';
+const thumbSrc=key=>THUMB_LOCAL[key]||('/r2/uploads/'+encodeURIComponent(thumbId(key))+'/thumb.jpg');
+function grabFrame(file,at){return new Promise(res=>{
+ let done=false;const url=URL.createObjectURL(file);const v=document.createElement('video');
+ const fin=b=>{if(done)return;done=true;clearTimeout(tm);try{v.removeAttribute('src');v.load()}catch(e){}URL.revokeObjectURL(url);res(b)};
+ const tm=setTimeout(()=>fin(null),25000);
+ v.muted=true;v.playsInline=true;v.preload='auto';
+ const draw=()=>{try{const vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh)return fin(null);
+   const k=Math.min(1,480/Math.max(vw,vh));const c=document.createElement('canvas');c.width=Math.max(2,Math.round(vw*k));c.height=Math.max(2,Math.round(vh*k));
+   c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>fin(b&&b.size>400?b:null),'image/jpeg',0.8)}catch(e){fin(null)}};
+ v.onerror=()=>fin(null);
+ v.onloadedmetadata=()=>{const d=isFinite(v.duration)?v.duration:0;const t=d>0?Math.min(at,Math.max(0,d-0.1)):at;
+  if(t<=0.01){v.onloadeddata=draw;if(v.readyState>=2)draw()}else{v.onseeked=draw;try{v.currentTime=t}catch(e){fin(null)}}};
+ v.src=url})}
+async function makeThumb(file){let b=await grabFrame(file,1);if(!b)b=await grabFrame(file,0);return b}
+// <img> for an upload key; turns into the neutral placeholder if there is no thumbnail
+function thumbImg(key,cls){if(!key)return '';const id=thumbId(key);if(THUMB_MISS.has(id)&&!THUMB_LOCAL[key])return '<span class="uth none '+(cls||'')+'"></span>';
+ return '<img class="uth '+(cls||'')+'" src="'+thumbSrc(key)+'" alt="" loading="lazy" decoding="async" onerror="thumbFail(this,\''+id+'\')">'}
+function thumbFail(img,id){THUMB_MISS.add(id);img.classList.add('none');img.removeAttribute('src')}
+// which upload a job came from: the job's label is the upload's file name (names are unique today; if a name repeats, the newest upload wins)
+function uploadForJob(j){const lab=String(j.label||'').split('/').pop();if(!lab||!ST)return null;return (ST.uploads||[]).find(u=>u.name===lab)||null}
+function refreshThumbs(){try{drawStage();LASTUPS='';render()}catch(e){}}
+let LASTUPS='';
+function drawPrevGrid(){const g=$('#prevgrid');if(!g||!ST)return;const ups=ST.uploads||[];const cur=$('#prev').value;
+ const sig=JSON.stringify(ups.map(u=>[u.key,u.mb]))+'|'+cur+'|'+Object.keys(THUMB_LOCAL).length+'|'+THUMB_MISS.size;if(sig===LASTUPS)return;LASTUPS=sig;
+ $('#prevcount').textContent=ups.length?'('+ups.length+')':'';
+ g.innerHTML=ups.map(u=>{const miss=THUMB_MISS.has(thumbId(u.key))&&!THUMB_LOCAL[u.key];
+  return '<button type="button" class="upc '+(u.key==cur?'on':'')+'" role="option" aria-selected="'+(u.key==cur)+'" data-k="'+esc(u.key)+'" title="'+esc(pretty(u.name))+'"><span class="tw">'+(miss?'<span class="ph">No preview</span>':'<img src="'+thumbSrc(u.key)+'" alt="" loading="lazy" decoding="async" onerror="thumbFail(this,\''+thumbId(u.key)+'\');LASTUPS=\'\';drawPrevGrid()">')+'</span><span class="nm">'+esc(pretty(u.name))+'</span><span class="ms">'+(u.mb>=1000?(u.mb/1000).toFixed(1)+' GB':Math.round(u.mb)+' MB')+'</span></button>'}).join('')||'<div class="mut small">No earlier uploads yet.</div>';
+ g.querySelectorAll('.upc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const sel=$('#prev');if(sel.value==k){sel.value='';unstage();LASTUPS='';drawPrevGrid();return}sel.value=k;sel.onchange();LASTUPS='';drawPrevGrid()})}
+// ---------- upload: straight into private storage, 48 MB parts, 3 at a time ----------
+const drop=$('#drop'),fi=$('#fi');drop.onclick=()=>fi.click();fi.onchange=()=>{const f=fi.files[0];fi.value='';f&&upload(f)};
+['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('hov')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('hov')}));
+drop.addEventListener('drop',ev=>ev.dataTransfer.files[0]&&upload(ev.dataTransfer.files[0]));
+const CH=48*1024*1024;
+let UPCTL=null;  // the upload that is current; Remove sets it to null so a running upload stops quietly
+async function upload(f){const me={};UPCTL=me;FILE=null;const THP=makeThumb(f).catch(()=>null);$('#prev').value='';UP={name:f.name,size:f.size,pct:0,msg:'Starting upload…',status:'uploading'};drawStage();poll();
+ try{const {key,uploadId}=await post('/api/upload?action=init',{name:f.name,size:f.size});const parts=[],n=Math.ceil(f.size/CH),t0=Date.now();let done=0;
+  async function one(i){for(let t=0;t<6;t++){if(UPCTL!==me)throw 'removed';try{const r=await fetch(`/api/upload?action=part&key=${encodeURIComponent(key)}&uploadId=${encodeURIComponent(uploadId)}&part=${i+1}`,{method:'PUT',body:f.slice(i*CH,Math.min((i+1)*CH,f.size))});
+    if(r.ok){parts[i]=await r.json();return}}catch(e){}await new Promise(r=>setTimeout(r,2000*(t+1)))}throw 'part '+(i+1)}
+  let next=0;const lanes=Array.from({length:Math.min(3,n)},async()=>{while(next<n&&UPCTL===me){const i=next++;await one(i);done+=Math.min(CH,f.size-i*CH);
+    const mbps=done/1e6/((Date.now()-t0)/1000);UP.pct=done/f.size*100;UP.msg=`Uploading ${(done/1e9).toFixed(2)} / ${(f.size/1e9).toFixed(2)} GB · ${mbps.toFixed(1)} MB/s`;drawStage()}});
+  await Promise.all(lanes);if(UPCTL!==me)return;
+  await post(`/api/upload?action=complete&key=${encodeURIComponent(key)}&uploadId=${encodeURIComponent(uploadId)}`,{parts});if(UPCTL!==me)return;
+  FILE=key;UP.pct=100;UP.msg='Uploaded. Check the settings below, then press Start editing.';UP.status='ready';drawStage();
+  THP.then(b=>{if(!b)return;THUMB_LOCAL[key]=URL.createObjectURL(b);THUMB_MISS.delete(thumbId(key));refreshThumbs();fetch('/api/thumb?key='+encodeURIComponent('uploads/'+thumbId(key)+'/thumb.jpg'),{method:'PUT',headers:{'content-type':'image/jpeg'},body:b}).catch(()=>{})}).catch(()=>{})}
+ catch(e){if(UPCTL!==me)return;UP.status='failed';UP.msg='Upload failed ('+e+'). Drop it again: finished parts are retried.';drawStage()}}
+function unstage(){UPCTL=null;UP=null;FILE=null;$('#prev').value='';drawStage();LASTUPS='';drawPrevGrid()}
+function stageWhat(){const st=curStyle(),s=st?STYLES.find(x=>x[0]==st):null,k=$(`#kind button[data-k="${KIND}"]`)?.textContent||KIND;
+ return k+' · '+(s?s[1]:(KIND=='longform'?'Clean cut':'Plain cut'))+(NOAR.includes(st)?'':' · '+ASPECT)}
+function drawStage(){const el=$('#staged');if(!el)return;if(!UP){el.className='hide';el.innerHTML='';return}const ready=UP.status=='ready';
+ const sz=UP.size?(UP.size>=1e9?(UP.size/1e9).toFixed(2)+' GB':Math.round(UP.size/1e6)+' MB'):'';
+ el.className='stg'+(ready?' ready':'');const TK=FILE||'';const TH=(TK&&(THUMB_LOCAL[TK]||UP.status=='ready'))?thumbImg(TK,'big'):'';
+ el.innerHTML=`<div class="stg-b">${TH}<div class="stg-m"><div class="stg-h">${ic(ready?'done':UP.status=='failed'?'fail':'up')}<b title="${esc(UP.name)}">${esc(pretty(UP.name))}</b><span class="mut small">${sz}</span><button class="btn g sm" onclick="unstage()">Remove</button></div>
+ ${ready?'':`<div class="bar"><i style="width:${UP.pct.toFixed(1)}%"></i></div>`}<div class="mut small" style="margin-top:6px">${esc(UP.msg)}</div>
+ <div class="row sp"><span class="small">Will make: <b>${esc(stageWhat())}</b> <span class="mut">· change it in the settings below</span></span><button class="btn" id="go" ${ready?'':'disabled'} onclick="startStaged()">Start editing</button></div></div></div>`}
+function startStaged(){if(UP?.status=='ready'&&FILE)start(FILE)}
+async function start(file,k=KIND,o=opts()){$('#go')&&($('#go').disabled=true);const r=await post('/api/jobs',{kind:k,file,options:o,start:true});UP=null;FILE=null;UPCTL=null;$('#prev').value='';drawStage();
+ PENDING_IDS.add(r.id);poll()}
+const PENDING_IDS=new Set();
+$('#prev').onchange=()=>{const v=$('#prev').value;if(!v)return unstage();const u=(ST?.uploads||[]).find(x=>x.key==v);UPCTL=null;FILE=v;
+ UP={name:u?.name||v.split('/').pop(),size:(u?.mb||0)*1e6,pct:100,msg:'Already on the box. Check the settings below, then press Start editing.',status:'ready'};drawStage()};
+
+// ---------- agent-plan steps, driven by real job status ----------
+const ST_ICON={completed:'done','in-progress':'run','need-help':'help',failed:'fail',pending:'wait'};
+const ST_LABEL={completed:'Done','in-progress':'Working','need-help':'Stopped',failed:'Failed',pending:'Waiting'};
+function stepsFor(j){const style=j.options?.style?SNAME(j.options.style):'';const S=[['Upload','^$'],['Send to the box','sent|download|fetch|queued']];
+ if(j.kind=='clips'){S.push(['Find the clips','transcrib|analys|picking|starting']);S.push(['Cut the clips','cut plan|rendering clips|render']);if(style)S.push(['Edit in '+style,'chosen style|pack-edit|style-clips'])}
+ else if(j.kind=='reel'){S.push(['Transcribe & plan','transcrib|analys|cut plan|starting']);S.push([style?'Edit in '+style:'Cut & caption',style?'chosen style|pack-edit':'zzz']);S.push(['Render','render'])}
+ else if(j.kind=='styleclips'){S.length=0;S.push(['Edit in '+(style||'style'),'chosen style|style-clips|starting'])}
+ else if(j.kind=='longform'&&style){S.push([(/clips/i.test(j.options.style)?'Find & edit clips as ':'Edit as ')+style,'chosen style|pack-edit|starting|transcrib|render'])}
+ else if(j.kind=='longform'){S.push(['Transcribe','transcrib|analys|starting']);S.push(['Plan the cuts','cut plan']);S.push(['Render','render'])}
+ else if(j.kind=='youtube'){S.length=0;S.push(['Research outliers','research|starting|queued|sent|fetch']);S.push(['Write the package','writing|analys']);S.push(['Render thumbnails','thumbnail|render'])}
+ else{S.length=0;S.push(['Pull Instagram insights','.'])}
+ S.push(['Deliver results','zzz']);S.push(['Done','zzz']);return S}
+function planFor(j){const S=stepsFor(j);const stage=(j.stage||'').toLowerCase();let cur=0,state='in-progress';const at=re=>S.findIndex(s=>new RegExp(s[1]).test(re));
+ if(j.status=='uploading'||j.status=='ready'){cur=0}else if(j.status=='waiting'||j.status=='fetching'||j.status=='queued'){cur=Math.max(0,at(j.status=='queued'?'queued':'sent'));}
+ else if(j.status=='running'){let i=-1;for(let k=S.length-1;k>=0;k--)if(new RegExp(S[k][1]).test(stage)){i=k;break}cur=i<0?Math.min(2,S.length-3):i}
+ else if(j.status=='done'){cur=(j.outputs||[]).length?S.length-1:S.length-2;if((j.outputs||[]).length)state='completed'}
+ else{const l=(j.last||'').toLowerCase();let i=-1;for(let k=S.length-3;k>=0;k--)if(new RegExp(S[k][1]).test(l)){i=k;break}cur=i<0?Math.min(2,S.length-3):i;state=j.status=='cancelled'?'need-help':'failed'}
+ if(j.kind=='youtube'||j.kind=='perf'||j.kind=='styleclips')cur=Math.max(cur,0);
+ return S.map((s,i)=>({name:s[0],status:i<cur?'completed':i==cur?state:'pending'}))}
+function detail(j,i,steps){const s=steps[i];if(s.status!='in-progress'&&s.status!='failed'&&s.status!='need-help')return '';
+ if(j.status=='uploading')return `<div class="ds">${esc(j.msg)}</div><div class="bar"><i style="width:${j.pct.toFixed(1)}%"></i></div>`;
+ if(j.status=='failed'&&j.msg)return `<div class="ds">${esc(j.msg)}</div>`;
+ if(j.status=='waiting')return '<div class="ds">Waiting for the box to pick it up</div>';if(j.status=='fetching')return '<div class="ds">Downloading the video to the box</div>';if(j.status=='queued')return '<div class="ds">Queued behind another job</div>';
+ if(j.status=='done')return '<div class="ds">Uploading the finished files</div>';if(j.status=='cancelled')return '<div class="ds">Cancelled</div>';
+ return j.last?`<div class="ds" title="${esc(j.last)}">${esc(j.last)}</div>`:''}
+function planHTML(j,id,compact){const steps=planFor(j);const fin=steps[steps.length-1].status=='completed';const top=fin?'completed':steps.find(s=>s.status!='completed'&&s.status!='pending')?.status||'in-progress';
+ const live=['waiting','fetching','queued','running'].includes(j.status);const style=j.options?.style?` · <span class="mut">${esc(SNAME(j.options.style))}</span>`:'';
+ const uk=(uploadForJob(j)||{}).key;
+ return `<div class="plan ${compact?'compact':''} ${compact&&PLANOPEN.has(id)?'open':''}" id="plan-${id}"><div class="ph" onclick="${compact?`togglePlan('${id}')`:''}">${uk?thumbImg(uk):''}<span class="s-${top}">${ic(ST_ICON[top])}</span><span class="t">${esc(VERB[j.kind]||j.kind)}: ${esc(jobName(j))}</span>${style}
+ <div class="meta">${elOf(j)?`<span class="mut small">${fmt(elOf(j))}</span>`:''}<span class="pill ${top}">${fin?'Done':ST_LABEL[top]}</span>${compact?ic('chev','chev'):''}${live&&j.id?`<button class="btn g sm" onclick="event.stopPropagation();cancelJob('${j.id}')">Cancel</button>`:''}${fin&&j.id?`<button class="btn sm" onclick="event.stopPropagation();showJob('${j.id}')">Watch</button>`:''}</div></div>
+ <div class="steps">${steps.map((s,i)=>`<div class="step ${s.status}" style="animation-delay:${i*40}ms"><span class="ico s-${s.status}">${ic(ST_ICON[s.status])}</span><div><div class="nm">${esc(s.name)}</div>${detail(j,i,steps)}</div></div>`).join('')}</div></div>`}
+
+const PLANOPEN=new Set();function togglePlan(id){PLANOPEN.has(id)?PLANOPEN.delete(id):PLANOPEN.add(id);document.getElementById('plan-'+id)?.classList.toggle('open')}
+// ---------- state ----------
+const allJobs=()=>ST?[...ST.pending.filter(r=>!r.options?.test).map(r=>({...r,status:r.cancelled?'cancelled':'waiting',stage:'Sent to the box',label:(r.file||'').split('/').pop()||r.options?.idea||'',outputs:[]})),...ST.jobs]:[];
+const activeJobs=()=>allJobs().filter(j=>['waiting','fetching','queued','running'].includes(j.status)||(j.status=='done'&&!(j.outputs||[]).length&&j.via!==undefined));
+function drawLive(){const act=activeJobs().filter(j=>j.kind!='youtube'&&j.kind!='perf');const recentDone=allJobs().filter(j=>PENDING_IDS.has(j.id)&&j.status!='waiting'&&!act.includes(j)&&j.kind!='youtube');
+ const items=[...act.map(j=>planHTML(j,j.id)),...recentDone.map(j=>planHTML(j,j.id))];
+ $('#live').innerHTML=items.join('')||'<div class="empty">Nothing running. Drop a video above and the steps show up here.</div>';$('#livecount').textContent=items.length?items.length+' job'+(items.length>1?'s':''):'';
+ $('#flive').innerHTML=act.map(j=>planHTML(j,'f'+j.id,true)).join('');
+ const yt=activeJobs().filter(j=>j.kind=='youtube');$('#ytlive').innerHTML=yt.map(j=>planHTML(j,'y'+j.id)).join('')}
+let LASTSIG='';
+function render(){if(!ST)return;const age=ST.now-ST.seen,hs=age<30?'on':age<90?'re':'off';$('#dot').className='dot '+hs;$('#boxl').textContent={on:'Box online',re:'Reconnecting…',off:'Box offline'}[hs];
+ drawNav();drawLive();const sig=JSON.stringify(ST.jobs.map(j=>[j.id,j.status,(j.outputs||[]).length]))+TAB;
+ if(sig!=LASTSIG){LASTSIG=sig;drawFinished();drawRecent();drawYT();if(TAB=='scripts')drawScripts()}
+ drawPrevGrid();
+ const cur=$('#prev').value;$('#prev').innerHTML='<option value="">Choose…</option>'+ST.uploads.map(x=>`<option value="${esc(x.key)}" ${x.key==cur?'selected':''}>${esc(pretty(x.name))} · ${x.mb>=1000?(x.mb/1000).toFixed(1)+' GB':Math.round(x.mb)+' MB'}</option>`).join('')}
+// every output URL %-encoded per path segment (2026-10-22: '99% are NPCs' made a malformed URL -> Cloudflare 400)
+const fixU=u=>u&&u.startsWith('/r2/')?'/r2/'+u.slice(4).split('/').map(x=>{let d;try{d=decodeURIComponent(x)}catch(e){d=x}return encodeURIComponent(d)}).join('/'):u;
+function normST(){ST.jobs=(ST.jobs||[]).filter(j=>!j.options?.test);ST.jobs.forEach(j=>(j.outputs||[]).forEach(o=>['url','poster','preview'].forEach(k=>{if(o[k])o[k]=fixU(o[k])})))}
+let PT;async function poll(){clearTimeout(PT);try{ST=await api('/api/state');normST();render()}catch(e){}const busy=(UP&&UP.status=='uploading')||activeJobs().length;PT=setTimeout(poll,busy?3000:10000)}
+async function cancelJob(id){await post(`/api/jobs/${id}/cancel`,{});poll()}
+
+// ---------- outputs -> media ----------
+const arOf=(n,d)=>/16x9|16-9|horizontal|landscape/i.test(n)?'16/9':/1x1|square/i.test(n)?'1/1':/9x16|vertical/i.test(n)?'9/16':d;
+const isVid=n=>/\.(mp4|mov|webm)$/i.test(n),isImg=n=>/\.(png|jpe?g|webp)$/i.test(n);
+async function picksFor(j){const p=(j.outputs||[]).find(o=>o.name=='picks.json');return p?(await getJSON(p.url))||[]:[]}
+function clipMeta(name,picks){const m=name.split('/').map(s=>s.match(/^clip(\d\d)/)).find(Boolean);const k=m?+m[1]:0;const p=picks[k-1]||{};
+ return {k,title:p.title||pretty(name.replace(/^.*?clip\d\d_/,'')),pick:p}}
+async function mediaFor(j){const outs=j.outputs||[];const dAR=(j.options?.aspect||(j.kind=='longform'?'16:9':'9:16')).replace(':','/');const vids=outs.filter(o=>isVid(o.name));const picks=j.kind=='clips'||j.kind=='styleclips'?await picksFor(j):[];
+ const groups=[];
+ if(j.kind=='clips'||j.kind=='styleclips'){
+  const byClip={};vids.filter(o=>o.name.includes('/')).forEach(o=>{const key=o.name.split('/').slice(0,-1).join('/');(byClip[key]=byClip[key]||[]).push(o)});
+  const styled=Object.entries(byClip).map(([key,vs])=>{const phone=vs.find(v=>/phone/i.test(v.name));const full=vs.find(v=>v!==phone)||phone;const m=clipMeta(key,picks);
+   return {...m,src:(phone||full).url,po:full.poster||phone?.poster,pv:full.preview||phone?.preview,dl:[[full.url,'Download'],...(phone&&phone!==full?[[phone.url,'Phone version']]:[])],tag:'Edited',mb:full.mb,ar:arOf(full.name,dAR)}}).sort((a,b)=>a.k-b.k);
+  const raw=vids.filter(o=>!o.name.includes('/')).map(o=>({...clipMeta(o.name,picks),src:o.url,po:o.poster,pv:o.preview,dl:[[o.url,'Download']],mb:o.mb,ar:'9/16'})).sort((a,b)=>a.k-b.k);
+  if(styled.length)groups.push({label:j.options?.style?`Edited as ${SNAME(j.options.style)}`:'Edited',items:styled});
+  if(raw.length)groups.push({label:styled.length?'Plain cuts (before the edit)':'Clips',items:raw,collapsed:styled.length>0});
+ } else {
+  const masters=vids.filter(o=>!/phone/i.test(o.name)||vids.length==1);
+  const items=masters.map(o=>{const ph=vids.find(v=>v!==o&&/phone/i.test(v.name)&&v.name.replace(/\s*\(phone\)/i,'').replace(/\.mp4$/,'').split(/ - /)[0]==o.name.replace(/\.mp4$/,'').split(/ - /)[0]);
+   const t=j.kind=='longform'&&!j.options?.style?'Final edit':(clipMeta(o.name,[]).k?clipMeta(o.name,[]).title:pretty(o.name.split('/').pop().replace(/\s*-\s*(9x16|16x9|1x1).*$/i,''))||pretty(jobName(j)));
+   return {title:t,src:(ph||o).url,po:o.poster,pv:o.preview,dl:[[o.url,'Download'],...(ph?[[ph.url,'Phone version']]:[])],mb:o.mb,ar:arOf(o.name,dAR)}});
+  if(items.length)groups.push({label:j.kind=='longform'&&!j.options?.style?'Video':items.length>1?'Videos':'Video',items});
+  const imgs=outs.filter(o=>isImg(o.name));if(imgs.length)groups.push({label:'Images',items:imgs.map(o=>({title:pretty(o.name),img:o.url,dl:[[o.url,'Download']]})),wide:true});
+ }
+ const EX={'edl':'EDL (Premiere / Resolve)','csv':'Cut list (spreadsheet)','pdf':'Lesson document (PDF)','html':'Lesson document (web page)'};
+ const extras=outs.filter(o=>/\.(edl|csv|srt|pdf|html)$/i.test(o.name)).map(o=>[o.url,EX[o.name.split('.').pop().toLowerCase()]||'Subtitles (SRT)']);
+ const notes=outs.filter(o=>o.name.endsWith('.md')&&!o.name.includes('/')).map(o=>o.url);return {groups,extras,notes}}
+let MEDIA={};
+function tileHTML(it,gid,i){return `<div class="tile" style="${it.ar?'aspect-ratio:'+it.ar:''}" onclick="openTile('${gid}',${i})">${it.img?`<img src="${it.img}" loading="lazy">`:`<video muted loop playsinline preload="${it.po?'none':'metadata'}" ${it.po?`poster="${it.po}"`:''} data-src="${it.pv||it.src+'#t=0.8'}"></video>`}
+ ${it.tag?`<span class="tag">${esc(it.tag)}</span>`:''}${it.pick?.score?`<span class="sc">${it.pick.score}/10</span>`:''}<div class="cap">${esc(it.title)}${it.pick?.hook_line?`<small>“${esc(it.pick.hook_line.slice(0,70))}${it.pick.hook_line.length>70?'…':''}”</small>`:''}</div></div>`}
+async function groupBody(j,el){const m=await mediaFor(j);MEDIA[j.id]=m;let h='';
+ if(j.status=='failed'||j.status=='cancelled')h+=`<div class="err">${esc(j.error||j.last||'Stopped')}</div>`;
+ m.groups.forEach((g,gi)=>{const gid=j.id+':'+gi;g.wide=g.wide||g.items.every(it=>it.ar=='16/9');h+=g.collapsed?`<div class="acc" style="margin-top:8px"><div class="gh" onclick="this.parentNode.classList.toggle('open');wire(this.parentNode)"><span class="t">${esc(g.label)} <span class="mut small">· ${g.items.length}</span></span><span class="meta">${ic('chev','chev')}</span></div><div class="gb"><div class="grid ${g.wide?'wide':''}">${g.items.map((it,i)=>tileHTML(it,gid,i)).join('')}</div></div></div>`
+  :`<div class="lbl">${esc(g.label)} · ${g.items.length}</div><div class="grid ${g.wide?'wide':''}">${g.items.map((it,i)=>tileHTML(it,gid,i)).join('')}</div>`});
+ if(!m.groups.length&&j.status=='done')h+=(j.outputs||[]).length?`<div class="mut small" style="margin-top:6px">No videos in this job.</div>`:'<div class="mut small">Uploading the results…</div>';
+ if(m.extras.length)h+=`<div class="extras">${m.extras.map(([u,l])=>`<a class="btn g sm" href="${u}?dl=1">${ic('dl')}${esc(l)}</a>`).join('')}</div>`;
+ if(m.notes.length&&!m.groups.some(g=>g.items.some(it=>it.pick)))h+=`<div class="acc" style="margin-top:12px"><div class="gh" onclick="openNotes(this,'${m.notes[0]}')"><span class="t">Notes</span><span class="meta">${ic('chev','chev')}</span></div><div class="gb md"></div></div>`;
+ el.innerHTML=h;wire(el)}
+async function openNotes(h,u){const a=h.parentNode;a.classList.toggle('open');const b=a.querySelector('.gb');if(!b.innerHTML)b.innerHTML=marked.parse(await getText(u))}
+// play muted previews when they scroll into view (max ~8 at once), stop when they leave
+const IO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(document.querySelectorAll('video[data-playing]').length<8){v.dataset.playing=1;v.play().catch(()=>{})}}else{delete v.dataset.playing;v.pause()}}),{rootMargin:'100px'});
+function wire(el){el.querySelectorAll('.tile video').forEach(v=>{if(v.offsetParent!==null||true){IO.observe(v);v.parentNode.onmouseenter=()=>{if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}}})}
+const finJobs=()=>(ST?ST.jobs:[]).filter(j=>!['youtube','perf'].includes(j.kind)&&['done','failed','cancelled'].includes(j.status)&&!(j.status=='done'&&!(j.outputs||[]).length));
+const nVids=j=>{const v=(j.outputs||[]).filter(o=>isVid(o.name)&&!/phone/i.test(o.name));return new Set(v.map(o=>o.name.includes('/')?o.name.split('/').slice(0,-1).join('/'):o.name)).size};
+function groupHTML(j,openDefault,inRecent){const n=nVids(j);const isOpen=OPEN.has(j.id)||(openDefault&&n>0&&!CLOSED.has(j.id));const top=j.status=='done'?'completed':j.status=='failed'?'failed':'need-help';
+ const uk=(uploadForJob(j)||{}).key;
+ return `<div class="grp ${isOpen?'open':''}" data-j="${j.id}"><div class="gh" onclick="toggleGrp('${j.id}')">${uk?thumbImg(uk):''}<span class="s-${top}">${ic(ST_ICON[top])}</span><span class="t">${esc(VERB[j.kind]||j.kind)}: ${esc(jobName(j))}${j.options?.style?` <em>· ${esc(SNAME(j.options.style))}</em>`:''}</span>
+ <span class="meta"><span>${j.status=='done'?(n?n+' video'+(n==1?'':'s'):(j.kind=='clips'?'No clips found':'No videos')):j.status=='failed'?'<span style="color:var(--bad)">Failed</span>':'Cancelled'}</span><span>${ago(j.created)}</span>${j.status=='done'&&n&&!inRecent?xbtnHTML(j.id,true):''}${ic('chev','chev')}</span></div>${j.status=='done'&&n&&!inRecent?`<div class="xmsg hide" data-x="${j.id}" role="status" aria-live="polite"></div>`:''}<div class="gb"></div></div>`}
+function toggleGrp(id){const g=document.querySelector(`.grp[data-j="${id}"]`);g.classList.toggle('open');const o=g.classList.contains('open');if(o){OPEN.add(id);CLOSED.delete(id)}else{OPEN.delete(id);CLOSED.add(id)}
+ localStorage.csOpen=JSON.stringify([...OPEN]);localStorage.csClosed=JSON.stringify([...CLOSED]);if(o)fill(g)}
+function fill(g){const b=g.querySelector('.gb');if(!b.dataset.f){b.dataset.f=1;const j=ST.jobs.find(x=>x.id==g.dataset.j);groupBody(j,b)}}
+function drawFinished(){refreshCounts();const js=finJobs();$('#flist').innerHTML=js.map((j,i)=>groupHTML(j,i<4&&j.status=='done')).join('')||'<div class="empty">Nothing finished yet.</div>';$$('#flist .grp.open').forEach(fill)}
+function drawRecent(){const js=finJobs().filter(j=>j.status=='done'&&nVids(j)).slice(0,1);$('#recentsec').classList.toggle('hide',!js.length);$('#recent').innerHTML=js.map(j=>groupHTML(j,true,true).replace('class="grp','class="grp open')).join('');const rb=$('#xrecent');if(js.length){rb.dataset.x=js[0].id;$('#xmsg-recent').dataset.x=js[0].id}$$('#recent .grp').forEach(fill)}
+function showJob(id){OPEN.add(id);CLOSED.delete(id);tab('finished');setTimeout(()=>{const g=document.querySelector(`#flist .grp[data-j="${id}"]`);if(g){g.classList.add('open');fill(g);g.scrollIntoView({behavior:'smooth'})}},50)}
+
+// ---------- Export to Desktop, one job at a time (2026-12-09, Engineer 2; per Chris pt33u) ----------
+// Chrome / Edge: File System Access API. Pick a folder once (it opens on the Desktop; the handle is remembered in IndexedDB), then every click makes one new
+// sub-folder named after that job and streams each of THAT job's finished videos straight to disk (no Blob, so multi-GB files are fine). Other browsers
+// (Safari, Firefox): the same videos download one after another into the Downloads folder. Only the final videos the job shows are exported (never plain cuts,
+// phone copies, reports or work files). Never exports across jobs.
+const FSA=typeof window.showDirectoryPicker=='function';
+let XBUSY=false,XJOB=null;   // XJOB = id of the job being exported
+function xdb(){return new Promise((res,rej)=>{const r=indexedDB.open('content-studio',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbGet(k){try{const d=await xdb();return await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return null}}
+async function idbSet(k,v){try{const d=await xdb();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}}
+const XMSG=()=>XJOB?$$('.xmsg[data-x="'+XJOB+'"]'):$$('.xmsg');
+function xsay(kind,h,actions){XMSG().forEach(m=>{m.className='xmsg '+(kind||'');m.innerHTML=`<span class="xt">${h}</span>${actions?`<span class="xa">${actions}</span>`:''}`})}
+function xclear(id){(id?$$('.xmsg[data-x="'+id+'"]'):$$('.xmsg')).forEach(m=>{m.className='xmsg hide';m.innerHTML=''})}
+const X_OTHER=id=>`<a onclick="exportJob('${id}',true)">Choose a different folder</a>`,X_X=id=>`<a onclick="xclear('${id}')">Dismiss</a>`;
+function exportName(u){let k;try{k=decodeURIComponent(u.split('?')[0].replace(/^\/r2\//,''))}catch(e){k=u.split('?')[0]}
+ let p=k.split('/').slice(2);if(p[0]=='styled'&&p.length>2)p=p.slice(2);return p.join('-')}
+// file and folder names safe on macOS and Windows: ? * : " < > | / \ and control characters become "-", no leading/trailing dots or spaces, not too long
+function safeName(n){n=String(n).normalize('NFC').replace(/[\\\/:*?"<>|\u0000-\u001f\u007f]+/g,'-').replace(/\s+/g,' ').replace(/^[\s.]+|[\s.]+$/g,'')||'video';
+ if(n.length>180){const m=n.match(/(\.[A-Za-z0-9]{2,4})$/);const e=m?m[1]:'';n=n.slice(0,180-e.length).trim()+e}return n}
+const jobFolderName=j=>safeName(jobName(j)).replace(/\.(mp4|mov|webm|m4v)$/i,'').trim()||'Reels';
+// the finished videos of one job, as its group shows them: final masters only (not the collapsed "Plain cuts", phone copies, images, reports, work files); original file names, deduped
+async function jobVideos(j){const m=await mediaFor(j);const items=[],urls=new Set();
+ m.groups.forEach(g=>{if(g.collapsed)return;g.items.forEach(it=>{if(it.img||!it.dl||!it.dl[0])return;const u=it.dl[0][0];let d=u;try{d=decodeURIComponent(u)}catch(e){}
+  if(!/\.(mp4|mov|webm)(\?|$)/i.test(d)||urls.has(u))return;urls.add(u);items.push({url:u,mb:+it.mb||0,name:exportName(u)})})});
+ const seen=new Set();items.forEach(it=>{let n=safeName(it.name);if(!/\.(mp4|mov|webm)$/i.test(n))n+='.mp4';const e=(n.match(/(\.[A-Za-z0-9]{2,4})$/)||[''])[0],b=n.slice(0,n.length-e.length);let c=2;while(seen.has(n.toLowerCase())){n=safeName(b+' ('+c+')'+e);c++}seen.add(n.toLowerCase());it.fn=n});return items}
+const recentJob=()=>finJobs().filter(j=>j.status=='done'&&nVids(j))[0];
+const xCount={};
+async function refreshCounts(){for(const j of finJobs()){if(j.status!=='done'||xCount[j.id]!=null)continue;try{xCount[j.id]=(await jobVideos(j)).length}catch(e){continue}}
+ if(!XBUSY)$$('.xbtn[data-count]').forEach(b=>{const n=xCount[b.dataset.x];if(n>1)b.querySelector('.xbl').textContent='Export to Desktop ('+n+')'})}
+const xbtnHTML=(id,count)=>`<button type="button" class="btn g sm xbtn" data-x="${id}"${count?' data-count="1"':''} onclick="event.stopPropagation();exportJob('${id}')" title="Save this job's finished videos into one new folder on your Desktop"><svg class="i"><use href="#i-dl"/></svg><span class="xbl">Export to Desktop${count&&xCount[id]>1?' ('+xCount[id]+')':''}</span></button>`;
+function xIntro(){return new Promise(res=>{const d=document.createElement('div');d.className='modal';d.id='xdlg';
+ const done=ok=>{d.remove();document.removeEventListener('keydown',kd);res(ok)};const kd=e=>{if(e.key=='Escape')done(false)};document.addEventListener('keydown',kd);d.onclick=e=>{if(e.target==d)done(false)};
+ d.innerHTML='<div class="card xcard" role="dialog" aria-label="Choose an export folder"><h2>Pick a folder on your Desktop</h2><p>Chrome keeps the Desktop itself off limits for websites, so choose a folder inside it. In the window that opens, click <b>New Folder</b>, name it <b>Content Studio Exports</b>, and press <b>Open</b>.</p><p>Each export makes its own folder in there, named after the job. This is only needed once; next time it is one click.</p><div class="row"><button class="btn" data-go>Choose folder</button><button class="btn g" data-no>Cancel</button></div></div>';
+ d.querySelector('[data-go]').onclick=()=>done(true);d.querySelector('[data-no]').onclick=()=>done(false);document.body.appendChild(d);d.querySelector('[data-go]').focus()})}
+// returns a folder handle we may write to, or null (a message is already shown)
+async function xRoot(repick){let h=repick?null:await idbGet('exportDir');
+ if(h){try{let p=await h.queryPermission({mode:'readwrite'});if(p!=='granted')p=await h.requestPermission({mode:'readwrite'});
+   if(p!=='granted'){xsay('bad',`Chrome didn't give access to “${esc(h.name)}”. Press Export to Desktop again and choose Allow, or pick another folder.`,X_OTHER(XJOB));return null}
+   for await(const _ of h.keys())break;return h}catch(e){h=null}}   // keys() throws if the folder was deleted or moved: pick again
+ if(!await xIntro()){xsay('','Export cancelled. Nothing was saved.',X_X(XJOB));return null}
+ try{h=await window.showDirectoryPicker({id:'cs-export',mode:'readwrite',startIn:'desktop'})}
+ catch(e){if(e&&e.name=='AbortError'){xsay('','No folder chosen, so nothing was exported.',X_X(XJOB));return null}
+  xsay('bad',`Chrome wouldn't use that folder${e&&e.message?' ('+esc(e.message)+')':''}. Choose a folder <b>inside</b> your Desktop (not the Desktop itself), for example a new one called “Content Studio Exports”.`,`<a onclick="exportJob('${XJOB}',true)">Try again</a>`);return null}
+ await idbSet('exportDir',h);return h}
+const xbtnLabel=t=>$$('.xbtn[data-x="'+XJOB+'"]').forEach(s=>s.querySelector('.xbl').textContent=t);
+let XLAST=0;
+function xprog(i,n,it,frac,total,doneMB,force){const now=performance.now();if(!force&&now-XLAST<150)return;XLAST=now;
+ const all=total>0?Math.min(1,(doneMB+frac*it.mb)/total):(i+frac)/n;
+ xbtnLabel(`Exporting ${i+1}/${n}…`);
+ xsay('',`Exporting ${i+1}/${n}… <span class="xn">${esc(it.fn)}${frac?` · ${Math.round(frac*100)}%`:''}</span><div class="bar" aria-hidden="true"><i style="width:${Math.round(all*100)}%"></i></div>`)}
+async function xOne(dir,it,onp){const res=await fetch(it.url,{credentials:'same-origin'});
+ if(res.status==401){const e=new Error('login');e.login=true;throw e}
+ if(!res.ok||!res.body)throw new Error('HTTP '+res.status);
+ const len=res.headers.get('content-encoding')?0:+res.headers.get('content-length')||0;let got=0;
+ const fh=await dir.getFileHandle(it.fn,{create:true});const w=await fh.createWritable();
+ try{await res.body.pipeThrough(new TransformStream({transform(c,ctl){got+=c.byteLength;onp(len?got/len:0);ctl.enqueue(c)},flush(){if(len&&got!==len)throw new Error('download ended early')}})).pipeTo(w)}
+ catch(e){try{await w.abort()}catch(_){}try{await dir.removeEntry(it.fn)}catch(_){}throw e}}   // streamed to a swap file and committed on close: no half-written video is ever left behind
+async function xToFolder(root,items,folder){let name=folder,c=2;
+ for(;;){try{await root.getDirectoryHandle(name);name=`${folder} (${c})`;c++}catch(e){if(e.name=='NotFoundError')break;throw e}}
+ const dir=await root.getDirectoryHandle(name,{create:true});const n=items.length,total=items.reduce((a,i)=>a+i.mb,0);let ok=0,doneMB=0;const fails=[];
+ window.onbeforeunload=e=>{e.preventDefault();e.returnValue=''};
+ for(let i=0;i<n;i++){const it=items[i];xprog(i,n,it,0,total,doneMB,true);
+  try{await xOne(dir,it,f=>xprog(i,n,it,f,total,doneMB));ok++;doneMB+=it.mb}
+  catch(e){if(e&&(e.login||['NotAllowedError','QuotaExceededError','SecurityError','NoModificationAllowedError'].includes(e.name)))throw e;fails.push(it.fn);doneMB+=it.mb}}
+ const where=`“${esc(root.name)}” › “${esc(name)}”`;
+ if(!ok){xsay('bad',`Nothing could be saved to ${where}. Check your connection and try again.`,X_OTHER(XJOB));return}
+ if(fails.length)xsay('bad',`Saved ${ok} of ${n} videos to ${where}. These didn't finish: <span class="xn">${fails.map(esc).join(', ')}</span>. Press Export to Desktop to try again.`,X_OTHER(XJOB)+X_X(XJOB));
+ else xsay('ok',`${ic('done')} Done. ${ok} video${ok==1?'':'s'} saved to ${where}.`,X_OTHER(XJOB)+X_X(XJOB))}
+// no folder picker (Safari, Firefox, phones): download each video in turn, straight to disk by the browser
+async function xDownloads(items){const n=items.length;
+ for(let i=0;i<n;i++){const it=items[i];xbtnLabel(`Downloading ${i+1}/${n}…`);xsay('',`Downloading ${i+1}/${n}… <span class="xn">${esc(it.fn)}</span>`);
+  const a=document.createElement('a');a.href=it.url;a.download=it.fn;a.style.display='none';document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,i<n-1?1200:300))}
+ xsay('ok',`${ic('done')} Started ${n} download${n==1?'':'s'}. They go to your Downloads folder, because this browser can't save into a folder you pick. If it asks to allow multiple downloads, choose Allow. To save straight into a Desktop folder, open Content Studio in Chrome.`,X_X(XJOB))}
+async function exportJob(id,repick){if(XBUSY)return;const j=(ST?ST.jobs:[]).find(x=>x.id===id);if(!j)return;
+ XBUSY=true;XJOB=id;$$('.xbtn').forEach(b=>b.disabled=true);
+ try{let root=null;
+  if(FSA){root=await xRoot(repick);if(!root)return}
+  xsay('','Getting the list of finished videos…');
+  const items=await jobVideos(j);
+  if(!items.length){xsay('bad','There are no finished videos in this job to export.',X_X(id));return}
+  if(root)await xToFolder(root,items,jobFolderName(j));else await xDownloads(items)}
+ catch(e){const m=e&&e.login?'Your Content Studio login has expired. Reload the page, sign in, and try again.':e&&e.name=='QuotaExceededError'?'Your disk is full. Free up some space and try again.':e&&e.name=='NotAllowedError'?'Chrome stopped saving into that folder (permission was taken away). Pick the folder again.':'Export stopped: '+esc((e&&e.message)||e);
+  xsay('bad',m,FSA?X_OTHER(id)+X_X(id):X_X(id))}
+ finally{XBUSY=false;$$('.xbtn').forEach(b=>b.disabled=false);$$('.xbtn .xbl').forEach(s=>{const b=s.closest('.xbtn'),n=xCount[b.dataset.x];s.textContent='Export to Desktop'+(b.dataset.count&&n>1?' ('+n+')':'')});window.onbeforeunload=null;XJOB=null}}
+function exportRecent(){const j=recentJob();if(j)exportJob(j.id)}
+
+
+// ---------- modal player / lightbox ----------
+function modal(h){if(!h)VIEW=null;$('#modal').innerHTML=h?`<div class="modal" onclick="if(event.target==this)modal()"><a class="mclose" onclick="modal()">${ic('x')}</a>${h}</div>`:'';document.body.style.overflow=h?'hidden':''}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')modal()});
+let VIEW=null;  // {jid, list:[[gi,i]...], pos}: the viewer steps through every video/image of the job
+const ARW=d=>`<svg viewBox="0 0 24 24"><path d="${d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
+function openTile(gid,i){const [jid,gi]=gid.split(':');const list=MEDIA[jid].groups.flatMap((g,k)=>g.items.map((_,n)=>[k,n]));
+ VIEW={jid,list,pos:Math.max(0,list.findIndex(([k,n])=>k==+gi&&n==i))};showView()}
+function stepView(d){if(!VIEW)return;const n=VIEW.pos+d;if(n<0||n>=VIEW.list.length)return;VIEW.pos=n;showView()}
+function showView(){const {jid,list,pos}=VIEW;const [gi,i]=list[pos];const g=MEDIA[jid].groups[gi],it=g.items[i];const p=it.pick||{};
+ const media=it.img?`<img src="${it.img}">`:`<video class="${it.ar=='16/9'?'':'v'}" src="${it.src}" ${it.po?`poster="${it.po}"`:''} controls autoplay playsinline preload="auto"></video>`;
+ const dl=it.dl.map(([u,l],k)=>`<a class="btn ${k?'g':''}" href="${u}?dl=1" download>${ic('dl')}${esc(l)}</a>`).join('');
+ modal(`<a class="mnav l" ${pos?'':'disabled'} onclick="stepView(-1)" title="Previous (←)">${ARW(-1)}</a><a class="mnav r" ${pos<list.length-1?'':'disabled'} onclick="stepView(1)" title="Next (→)">${ARW(1)}</a>
+ <div class="mbox">${media}<div class="mside"><div class="mcount">${esc(g.label)} · ${pos+1} of ${list.length}</div><h2>${esc(it.title)}</h2><div class="row">${dl}</div>${it.mb?`<div class="mut small">${it.mb} MB · full quality</div>`:''}
+ ${p.hook_line?`<div class="q">Hook: “${esc(p.hook_line)}”</div>`:''}${p.caption?`<div class="q">Caption idea: ${esc(p.caption)}</div>`:''}${p.why?`<div class="q small">${esc(p.why)}</div>`:''}</div></div>`)}
+document.addEventListener('keydown',e=>{if(!VIEW||!$('#modal').innerHTML)return;if(e.key=='ArrowLeft'){e.preventDefault();stepView(-1)}if(e.key=='ArrowRight'){e.preventDefault();stepView(1)}});
+let TX=null;document.addEventListener('touchstart',e=>{if(VIEW&&$('#modal').innerHTML&&e.touches.length==1)TX=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+document.addEventListener('touchend',e=>{if(!TX)return;const t=e.changedTouches[0],dx=t.clientX-TX[0],dy=t.clientY-TX[1];TX=null;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))stepView(dx<0?1:-1)},{passive:true});
+function lightbox(src,cap,link){modal(`<div class="mbox" style="flex-direction:column;gap:12px"><img src="${src}" style="max-height:80vh">${cap?`<div class="row" style="justify-content:center"><span class="mut">${cap}</span>${link?`<a class="btn g sm" href="${link}" target="_blank">${ic('ext')}Open on YouTube</a>`:''}<a class="btn sm" href="${src}?dl=1">${ic('dl')}Download</a></div>`:''}</div>`)}
+
+// ---------- YouTube packages: one small row per video ----------
+const ytJobs=()=>(ST?ST.jobs:[]).filter(j=>j.kind=='youtube'&&!['waiting','fetching','queued','running'].includes(j.status));
+function drawYT(){$('#ytlist').innerHTML=ytJobs().map(j=>{const th=(j.outputs||[]).find(o=>/thumbnails\/v1\.(png|jpg)$/.test(o.name));const isOpen=OPEN.has('yt'+j.id);
+ return `<div class="yt ${isOpen?'open':''}" data-y="${j.id}"><div class="gh" onclick="toggleYT('${j.id}')">${th?`<img class="ytth" src="${th.url}" loading="lazy">`:`<span class="${j.status=='done'?'s-completed':'s-failed'}">${ic(j.status=='done'?'yt':'fail')}</span>`}
+ <span class="t"><b>YouTube package:</b> ${esc(jobName(j))}</span><span class="meta"><span>${ago(j.created)}</span>${ic('chev','chev')}</span></div><div class="gb"></div></div>`}).join('')||'<div class="empty">No packages yet.</div>';
+ $$('#ytlist .yt.open').forEach(fillYT)}
+function toggleYT(id){const r=document.querySelector(`.yt[data-y="${id}"]`);r.classList.toggle('open');const o=r.classList.contains('open');o?OPEN.add('yt'+id):OPEN.delete('yt'+id);localStorage.csOpen=JSON.stringify([...OPEN]);if(o)fillYT(r)}
+function mdSections(md){const out=[];let cur=null;md.split('\n').forEach(l=>{const m=l.match(/^##\s+(?:\d+\.\s*)?(.+)/);if(m&&!l.startsWith('###')){cur={title:m[1].trim(),body:''};out.push(cur)}else if(cur)cur.body+=l+'\n'});return out}
+function titlesFrom(body){return body.split('\n').map(l=>l.match(/^\d+\.\s+\*\*(.+?)\*\*\s*(.*)$/)).filter(Boolean).map(m=>({t:m[1].replace(/\s*[—-]\s*PICK$/i,''),pick:/PICK/i.test(m[1]),note:''}))}
+async function fillYT(r){const b=r.querySelector('.gb');if(b.dataset.f)return;b.dataset.f=1;b.innerHTML='<div class="mut small">Loading…</div>';const j=ST.jobs.find(x=>x.id==r.dataset.y);const outs=j.outputs||[];
+ const pk=outs.find(o=>o.name=='package.md')||outs.find(o=>o.name.endsWith('.md')&&!/research|llm|model/.test(o.name));const md=pk?await getText(pk.url):'';
+ const research=outs.find(o=>o.name=='research.json');const refs=research?(await getJSON(research.url))||[]:[];const byId=Object.fromEntries(outs.filter(o=>o.name.startsWith('thumbs/')).map(o=>[o.name.slice(7).replace(/\.\w+$/,''),o.url]));
+ const drafts=outs.filter(o=>/^thumbnails\/v\d+\.(png|jpg)$/.test(o.name));const secs=mdSections(md);let h='';
+ if(j.status!='done')h+=`<div class="err">${esc(j.error||j.last||'This package did not finish.')}</div>`;
+ const tsec=secs.find(s=>/title/i.test(s.title));if(tsec){const ts=titlesFrom(tsec.body);if(ts.length)h+=`<div class="lbl">Title options</div><ul class="titles">${ts.map(t=>`<li class="${t.pick?'pick':''}"><b>${esc(t.t)}</b></li>`).join('')}</ul>`}
+ if(drafts.length)h+=`<div class="lbl">Thumbnail drafts</div><div class="grid wide">${drafts.map((d,i)=>`<div class="tile" onclick="lightbox('${d.url}','Thumbnail draft ${i+1}')"><img src="${d.url}" loading="lazy"><span class="tag">Draft ${i+1}</span></div>`).join('')}</div>`;
+ const dsec=secs.find(s=>/description/i.test(s.title));if(dsec)h+=`<div class="lbl">Description</div><div class="card md" style="padding:14px 16px">${marked.parse(dsec.body)}</div>`;
+ const rs=refs.filter(x=>byId[x.id]||x.thumb).slice(0,24);
+ if(rs.length)h+=`<div class="acc" style="margin-top:16px"><div class="gh" onclick="this.parentNode.classList.toggle('open')"><span class="t">Outlier thumbnails it studied <span class="mut small">· ${rs.length}</span></span><span class="meta">${ic('chev','chev')}</span></div><div class="gb"><div class="grid wide" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${rs.map(x=>{const src=byId[x.id]||x.thumb;
+  return `<div class="ref" onclick="lightbox('${src}',${esc(JSON.stringify(esc(x.title)+' · '+esc(x.channel||'')))},'${esc(x.url||'')}')"><img src="${src}" loading="lazy" referrerpolicy="no-referrer"><div class="rb"><b>${esc(x.title)}</b><span>${esc((x.channel||'').trim())} · <span class="x">${x.outlier_x}x</span> · ${(x.views||0).toLocaleString()} views</span></div></div>`}).join('')}</div></div></div>`;
+ secs.filter(s=>s!==tsec&&s!==dsec&&!/thumbnail concepts/i.test(s.title)).forEach(s=>{h+=`<div class="acc"><div class="gh" onclick="this.parentNode.classList.toggle('open')"><span class="t">${esc(s.title)}</span><span class="meta">${ic('chev','chev')}</span></div><div class="gb md">${marked.parse(s.body)}</div></div>`});
+ if(!secs.length&&md)h+=`<div class="md">${marked.parse(md)}</div>`;b.innerHTML=h||'<div class="mut small">No files yet.</div>'}
+$('#ytgo').onclick=async()=>{const idea=$('#idea').value.trim();if(!idea){$('#ytmsg').textContent='Type an idea, or press Give me ideas.';return}await post('/api/jobs',{kind:'youtube',options:{idea}});$('#idea').value='';$('#ytmsg').textContent='Started. The steps show below.';poll()};
+$('#ytideas').onclick=async()=>{await post('/api/jobs',{kind:'youtube',options:{idea:'ideas'}});$('#ytmsg').textContent='Started. The steps show below.';poll()};
+
+// ---------- reel scripts ----------
+function scriptName(n){const parts=n.replace(/\.md$/,'').split('/');const f=parts.pop();const d=(n.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];return {t:pretty(f.replace(/\d{4}-\d{2}-\d{2}[_-]?/,''))||'Script',d}}
+function drawScripts(){const s=ST?ST.scripts:[];$('#slist').innerHTML=s.map((x,i)=>{const n=scriptName(x.name);return `<div class="yt srow" data-u="${esc(x.url)}"><div class="gh" onclick="toggleScript(this)">${ic('doc')}<span class="t">${esc(n.t)}</span><span class="meta"><span class="date">${esc(n.d||x.date.slice(0,10))}</span>${ic('chev','chev')}</span></div><div class="gb md"></div></div>`}).join('')||'<div class="empty">No scripts yet. The 8am routine writes them here.</div>'}
+async function toggleScript(h){const r=h.parentNode;r.classList.toggle('open');const b=r.querySelector('.gb');if(!b.innerHTML)b.innerHTML=marked.parse(await getText(r.dataset.u))}
+
+// ---------- top reels ----------
+async function loadReels(){if(!REELS)REELS=await api('/r2/state/reels.json?t='+Date.now());const k=$('#rsort').value,days=+$('#rdays').value,nokw=$('#rnokw').checked;
+ const cut=days?new Date(Date.now()-days*864e5).toISOString().slice(0,10):'';const rs=REELS.reels.filter(r=>(!cut||r.date>=cut)&&(!nokw||!r.keyword_cta)).sort((a,b)=>(b[k]||0)-(a[k]||0)).slice(0,30);
+ const L={views:'views',shares:'shares',saves:'saves',comments:'comments',likes:'likes',watch_s:'avg watch'};const big=r=>k=='watch_s'?r.watch_s+'s':(r[k]||0).toLocaleString();
+ $('#rsub').textContent=`${REELS.count} reels from @chriswesst, real Instagram insights · pulled ${REELS.pulled||''}`;
+ $('#rgrid').innerHTML=rs.map(r=>`<a class="reel" href="${r.url}" target="_blank"><div class="im"><img src="${r.thumb||''}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.visibility='hidden'">${r.keyword_cta?'<span class="kw">KEYWORD CTA</span>':''}<div class="big">${big(r)}<small>${L[k]}</small></div></div>
+ <div class="rb"><div class="c">${esc(r.caption)}</div><div class="stats"><span>${(r.views||0).toLocaleString()} views</span><span>${r.shares} shares</span><span>${r.saves} saves</span><span>${r.watch_s}s watch</span></div><div>${r.date}</div></div></a>`).join('')}
+['#rsort','#rdays','#rnokw'].forEach(s=>$(s).onchange=loadReels);
+$('#rref').onclick=async()=>{await post('/api/jobs',{kind:'perf'});$('#rref').textContent='Refreshing… (2-3 min)';setTimeout(()=>{REELS=null;$('#rref').textContent='Refresh from Instagram';loadReels()},180000)};
+drawNav();poll();
+</script></body></html>

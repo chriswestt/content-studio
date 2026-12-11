@@ -1,0 +1,120 @@
+# Tim Chao on-screen text read from frames, 2026-11-21 (Grok Bot)
+IG @timchaoai (69.2K followers, ~626K typical reel views per auditmysocials 2026-11-04) is not pullable logged-out, so item-level IG views are unknown. Evidence = his own TikTok @thetimchao (53 posts, max 9.8K), the clip-repost account @timchaos.mindset (66 posts reposting his IG reels; views are the repost's views), his 9 YT Shorts, and public clip-campaign lists (ClipCPM, 2026-11-20: "all the guys print" 18K, "only by their moms" 9.9K, "only by their parents" 11K, "get rich and disappear" 4.6K, "in miami til 1 mil a month" 4.7K) and his X captions ("Got my dad the rolex i promised him 5 years ago", "The ultimate revenge is living lavish", "If i eat we all eat", "Everyone larps fr").
+- 13,200 | Tim clip repost @timchaos.mindset (original on his IG) | caption: all these guys print.. @tim chao #viralvideo #motivation  | ON-SCREEN: (podcast clip) "$241,000 ... each" big-number money talk | https://www.tiktok.com/@timchaos.mindset/video/7704816411528449311
+  - transcript: Tim, how much money you making each month? Just hit my first 200k plus a month in September, the last month. Tell us the exact number. 241,000. Would you sell to make that? I sell AI. And also teach guys how to sell AI as well.
+- 9,774 | Tim own TikTok @thetimchao | caption: @Jake Ryan the best trader alive llc | ON-SCREEN: $19k ai deal i feel like jakeryan | https://www.tiktok.com/@thetimchao/video/7709935301036133663
+  - transcript: *outro music*
+- 8,079 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: When i remember my roommate is 21 doing $1.5m/mo | https://www.tiktok.com/@thetimchao/video/7706683691644341534
+  - transcript: Lock in! Laser focus! We got this! Get back to fucking work. It's time to get back to work. Stop hearing yourself talk.
+- 6,146 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7705205562987924766
+  - transcript: of course Jake Ryan's new theme song is "Tell Her Don't Round From This Pipe". Like y'all don't know Jake Ryan, like that is the most Jake Ryan theme song of all time. And he just... he twerks.
+- 5,912 | Tim own TikTok @thetimchao | caption: Use my sound | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7705555683676146974
+  - transcript: Oh, you know so much about AI? Where's your Louis pants? Where's your crumb hearts? Where's your Rolex? You know so much about AI show me your big account. Let's compare that shit
+- 5,473 | Tim clip repost @timchaos.mindset (original on his IG) | caption: goat in the making @tim chao #viralvideo #entrepreneur  | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7702580661349092639
+  - transcript: Apparently this 19 year old made a little over 40,000 his first month running his agency, is that true? Correct, 40,000 in revenue and then 30,000 of that was profit. And it's actually your first month running his business? First month. Okay, and what is this agency that you're running?
+- 4,738 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7706683968338300190
+  - transcript: Oh, you know so much about AI? Where's your Louis pants? Where's your crumb hearts? Where's your Rolex? You know so much about AI show me your big account. Let's compare that shit
+- 4,712 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: Every time some BS happens at the airport, im reminded to make more money to get a private jet | https://www.tiktok.com/@thetimchao/video/7707775207120882975
+  - transcript: [MUSIC]
+- 3,049 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7705557205746994462
+  - transcript: Tim, how much money you making each month? Just hit my first 200k plus month in September, the last month. Tell us the exact number. 241,000. Would you sell to make that? I sell AI. And also teach guys how to sell AI as well.
+- 2,829 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: Gifting my dad a rolex | https://www.tiktok.com/@thetimchao/video/7706307151832059167
+  - transcript: Like, weak jump, uh... Or you could jump? *laughing* Just stand up! *laughing* Yeah, how do you like it though? It looks good on you. Yeah, uh... Just... Yeah, it looks like... Just... Don't do it. Do it. Do it with a backhand. What do you want to say? Hey, we're making possible. We made a fucking h
+- 2,298 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: Ai deals are dealing | https://www.tiktok.com/@thetimchao/video/7708173358952615198
+  - transcript: I really made over $20,000 today. Now I'm proud of you all.
+- 2,278 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: I'm not spending a dime at the club this month | https://www.tiktok.com/@thetimchao/video/7704723446621621534
+  - transcript: Yesterday I was out with some friends and I told them I'm not spending a dime at the club and they looked at me Like I was fucking crazy But I swear I'm not spending a single time. I'm reinvesting with my business. I just did the math last month I reinvested over a hundred thousand dollars on the te
+- 2,217 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7708879422668950798
+  - transcript: I got a lot of people asking me, "Tim, how are you doing?" I said, "Look at the view." How am I doing? Just look at the view. What do I mean?
+- 2,203 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7705125466457312543
+  - transcript: I have officially spawned in Miami. My favorite thing about my new place is how long my balcony is. I could just keep walking. You're all right. So my room is there. I love pacing so we could just pace, pace, pace, pace. Oh, what's good, Jay Park? Pace, pace, pace, pace, pace. (mumbling)
+- 2,168 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7704506780222524703
+  - transcript: The cactus club Peach Bellini's are what I work so hard for. I like these.
+- 2,125 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7705204408434445599
+  - transcript: Oh, you know so much about AI? Where's your Louis pants? Where's your crumb hearts? Where's your Rolex? Hey, you know so much about AI? Show me your big account! Let's compare that shit!
+- 2,118 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: We run up the digits we run up the money | https://www.tiktok.com/@thetimchao/video/7705562341693328670
+  - transcript: People are like, "Tim, what did you sacrifice?" Well, young Thalbi is playing Ben Dome tonight. My Timo, you don't like... Young Thalbi. Like that has actually young Thalbi.
+- 1,948 | Tim clip repost @timchaos.mindset (original on his IG) | caption: your value is worth… @tim chao #virałvideo #entrepreneur #motivation  | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7699930503390006558
+  - transcript: When you start reaching 50, 100 grand months, like one thing that I've slowly learned is like your hourly right now is probably around 500 or 1000 dollars an hour. Right? So like you go on a date with some like bullshit ass, chopped ass girl for like three hours. That's cost to be like two grand.
+- 1,894 | Tim own TikTok @thetimchao | caption: @liza spawn in miami rn | ON-SCREEN: All this and i just miss my girlfriend | https://www.tiktok.com/@thetimchao/video/7705722672059092255
+  - transcript: You know, we're getting 10, this is it, this is it. We don't have the same good, they say 10, this is all good. Uh, no.
+- 1,892 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: Im just so up rn | https://www.tiktok.com/@thetimchao/video/7705195431248039199
+  - transcript: Never like me, man. I love the game. I love the house for you. Be feeling like one of the ball players.
+- 1,882 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7706699902272802078
+  - transcript: You might see that we're at a beautiful Airbnb, a beautiful villa here in Joshua Tree. You might think that we're enjoying nature out here. You might think we're having a party or celebration. But it's just straight lock in. First thing on site, just hit the grok. It's just the other side of everyth
+- 1,875 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7706684612927409439
+  - transcript: You know so much about AI, show me your chrome hearts. Show me your Rolex. Show me your Ramoa. Show- actually, show me your token usage. Right, you know so much about AI? Yeah, show me your bank account. Let's compare that shit.
+- 1,763 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7706580076585913630
+  - transcript: [Music]
+- 1,738 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: Call me timracks | https://www.tiktok.com/@thetimchao/video/7709339781104241933
+  - transcript: [Music]
+- 1,702 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: Just work bro | https://www.tiktok.com/@thetimchao/video/7708084367964294430
+  - transcript: (upbeat music)
+- 1,676 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7704842186684124447
+  - transcript: [MUSIC]
+- 1,638 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: Never be the last one to leave the party | https://www.tiktok.com/@thetimchao/video/7706579828442434847
+  - transcript: [MUSIC]
+- 1,624 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7708799402886057247
+  - transcript: [Music]
+- 1,584 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7705186455919938847
+  - transcript: You know, I'm feeling like a Miami baddie in the McLaren with the Hermes slides. We're checking. We're checking the sugar daddy driving me around my head. We're so good.
+- 1,573 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: And the entire team eats | https://www.tiktok.com/@thetimchao/video/7708246172112080159
+  - transcript: [Music]
+- 1,565 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: Sprinter > supercar | https://www.tiktok.com/@thetimchao/video/7708399468265114910
+  - transcript: [Music]
+- 1,491 | Tim own TikTok @thetimchao | caption: Go down | ON-SCREEN: 48 hours in toronto as a 25 yo millionaire | https://www.tiktok.com/@thetimchao/video/7708969777351413022
+  - transcript: Twist the sakes, I'm plotting every chance that I get Phantom out of crib, it must be haunted in here Jumping out of body with a skelly cut of yair All she wanted, Japanese skincare And she want her eyes man asleep here I can sleep without a fucking heater in here
+- 1,440 | Tim own TikTok @thetimchao | caption:  | ON-SCREEN: (none readable) | https://www.tiktok.com/@thetimchao/video/7706690042479021343
+  - transcript: You know so much about AI? Show me your chrome hearts. Show me your Rolex. Show me your Ramoa. Show- actually, show me your token usage. Right, you know so much about AI? Yeah, show me your bank account. Let's compare that shit.
+- 1,353 | Tim clip repost @timchaos.mindset (original on his IG) | caption: zuckerberg didn’t have a svj😭 @tim chao #viral #larp  | ON-SCREEN: zuckerberg didn't have a svj (Zuckerberg clip -> "rich asf" supercar) | https://www.tiktok.com/@timchaos.mindset/video/7700433605138468110
+  - transcript: sleep much either. My girlfriend is no longer my girlfriend.
+- 1,331 | Tim clip repost @timchaos.mindset (original on his IG) | caption: finally afford a drink @tim chao #viralvideo #entrpreneur #larp  | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7701038608597175565
+  - transcript: Like lots of restaurants forget that I can order a drink because as a kid they're like no drink straight water So now it's like I'm always gonna drink
+- 1,325 | Tim clip repost @timchaos.mindset (original on his IG) | caption: double your value @tim chao #entrepreneur  #motivation  | ON-SCREEN: FIND SOMEONE BETTER THAN YOU AND LET THEM COOK | https://www.tiktok.com/@timchaos.mindset/video/7700405758529146126
+  - transcript: You have to find someone that's actually better than you, and then you'll be OP, right? And what's a 3, 4 grand margin? What's 4 grand? What's 2 grand a month? To have that piece drive you more revenue. Even if you paid them 4 grand a month, I promise you just from then doing that, that will get jus
+- 1,213 | Tim clip repost @timchaos.mindset (original on his IG) | caption: $40k month one.. @tim chao #entrepreneur #virałvideo #motivation  | ON-SCREEN: THIS 19 YEAR OLD MADE $40K HIS FIRST MONTH | https://www.tiktok.com/@timchaos.mindset/video/7700097670177705230
+  - transcript: Apparently this 19 year old made a little over 40,000 his first month running his agency, is that true? Correct, 40,000 in revenue and then 30,000 of that was profit. And it's actually your first month running his business? First month. Okay, and what is this agency that you're running?
+- 1,165 | Tim clip repost @timchaos.mindset (original on his IG) | caption: 12 hr days.. @tim chao #entrepreneur #virałvideo  | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7699998938958466334
+  - transcript: Every four of my employees work over 12 hours a day to track. Six days a week. That's insane. Like that's maybe illegal, literally. But I'm only able to demand that for them because I do the same too. I respond so fast. They seem working all the time. They know I jump on calls ASAP. Like, and you're
+- 1,160 | Tim clip repost @timchaos.mindset (original on his IG) | caption: finally got to do it @tim chao #viralvideo #entrpreneur #motivation  | ON-SCREEN: "I promise, ill pay you back." (night selfie, hoodie; then family photos) | https://www.tiktok.com/@timchaos.mindset/video/7701609658074615054
+  - transcript: [Music]
+- 1,121 | Tim clip repost @timchaos.mindset (original on his IG) | caption: came up… @tim chao #entrepreneur #larp #virałvideo  | ON-SCREEN: 5 stages of every entrepreneur: 1. I'll be so rich ... | https://www.tiktok.com/@timchaos.mindset/video/7699721574349311246
+  - transcript: (upbeat music)
+- 960 | Tim clip repost @timchaos.mindset (original on his IG) | caption: less than grass… @tim chao #entrepreneur #motivation  | ON-SCREEN: IF YOU DON'T HAVE $130K, YOU'RE WORTH LESS THAN GRASS | https://www.tiktok.com/@timchaos.mindset/video/7703703230601121055
+  - transcript: is real money's important look at these trees the grass just all the nature here that cost money I was talking to the owner of this crib it's six million it cost about 130,000 to do all this these grasses trees if you don't have a hundred thirty thousand dollars in the bank you're worse left you're 
+- 843 | Tim clip repost @timchaos.mindset (original on his IG) | caption: i agree jeff.. @tim chao #viralvideo #larp #motivation  | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7706761299358731534
+  - transcript: sleep much either. My girlfriend is no longer my girlfriend.
+- 838 | Tim clip repost @timchaos.mindset (original on his IG) | caption: how much?? @timchao.ai #entrepreneur #larp  | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7705114880361188622
+  - transcript: Tim, how much money you make in each month? To see Jack number. 241,000. That's LAI. Also, teach guys how to sell AI as well. We teach them to do everything. Emails, SMS, hit the phones, build phone setting teams, run the ads, just push all of it at once because all of it works.
+- 827 | Tim clip repost @timchaos.mindset (original on his IG) | caption: until they say fuck off @thetimchao #sales #motivation #hustle | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7708817362534944014
+  - transcript: We run people through power dialers, dial them twice in the morning, twice in the afternoon, twice in the evening. And then we do that one week later, then one month later. We dial them 18 times until they say fuck off. That's not a volume. That's how much drive and like forcefulness you need and ac
+- 677 | Tim clip repost @timchaos.mindset (original on his IG) | caption: just want to see my guys win @thetimchao #entrepreneur #motivation #s... | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7708535684780379406
+  - transcript: Well we already changed these kids either just get gannin' No sales, no nothing, no any experience He did 75,000 in May A cash collected, it is bank And just saying that just makes me so fucking happy I just want to see my guys win But guys, I'll be making way more content I'll be consistently posti
+- 625 | Tim clip repost @timchaos.mindset (original on his IG) | caption: 😳😳… @tim chao  #viralvideo #entrepreneur  | ON-SCREEN: this asian made how much? | https://www.tiktok.com/@timchaos.mindset/video/7704806637462162719
+  - transcript: Tim, how much money you making each month? Just hit my first 200k plus month in September the last month. Tell us the exact number. 241,000.
+- 594 | Tim clip repost @timchaos.mindset (original on his IG) | caption: biggest supporters @tim chao #motivation #entrepreneur  | ON-SCREEN: remember your WHY | https://www.tiktok.com/@timchaos.mindset/video/7706695948419812639
+  - transcript: [Music]
+- 561 | Tim clip repost @timchaos.mindset (original on his IG) | caption: $75k in may😭 @tim chao #viralvideo #entrepreneur  | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7707489078685519118
+  - transcript: Well we already changed these kids like this kid Ganon No sales, no nothing, no any experience It is 75,000 in May The cash collected, it is bank And just saying that just makes me so fucking happy I just want to see my guys win
+- 552 | Tim clip repost @timchaos.mindset (original on his IG) | caption: dad a rolex 🥲 @tim chao #entrepreneur #motivation  | ON-SCREEN: Remember why you started. (dad rolex clip) | https://www.tiktok.com/@timchaos.mindset/video/7702703488773459213
+  - transcript: [Music]
+- 545 | Tim clip repost @timchaos.mindset (original on his IG) | caption: how much??? @tim chao (youtube in bio) #entrepreneur #viralvideo #fyp  | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7708928378094538015
+  - transcript: Tim, how much money you making each month? I hit my first 200k plus month in September. Last month. I was the exact number, 241,000. ♪ You're hot in your cold ♪ ♪ But yes, then you'll know ♪ ♪ You're in and you're out ♪ ♪ You're up in your dark ♪ ♪ You're wrong when it's right ♪ ♪ It's right getting
+- 511 | Tim clip repost @timchaos.mindset (original on his IG) | caption: just used my LinkedIn @thetimchao #sales #ai #entrepreneur | ON-SCREEN: YOU SOLD AI FOR 3 MONTHS WITH JUST LINKEDIN | https://www.tiktok.com/@timchaos.mindset/video/7710464097027886349
+  - transcript: of me selling AI, I just used my LinkedIn. But all of this is just to help support frame and authority, right?
+- 509 | Tim clip repost @timchaos.mindset (original on his IG) | caption: money is easy. @tim chao #motivation #larp  | ON-SCREEN: MAKING MILLIONS IS EASY, YOU JUST MAKE IT HARD | https://www.tiktok.com/@timchaos.mindset/video/7704114157867502861
+  - transcript: After making multiple 7-diggers online, I'm slowly starting to realize that it's easy. You just make it hard. A lot of you guys think that the people that are making hundreds of thousands of month, millions of dollars a month, they have some secret sauce, they have some secret connection. There's so
+- 506 | Tim clip repost @timchaos.mindset (original on his IG) | caption: in miami til $1 mil @tim chao #viral #entrepreneur  | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7705592119955639582
+  - transcript: All I want to do here is head $1 million a month. Almost every business needs fucking AI. And if for some of that, talk to people. Being in AC like Miami is kinda OP. Biggest talk of people.
+- 506 | Tim clip repost @timchaos.mindset (original on his IG) | caption: manifested this @tim chao #entrepreneur #viralvideo  | ON-SCREEN: i manifested my ferrari while showering at 24 hour fitness | https://www.tiktok.com/@timchaos.mindset/video/7703970546219879711
+  - transcript: Yo, you need to experience this stuff and live through manifestations and then now to get to that point. I remember when I used to sleep with them and my car shouted at 24. Those are still a straw that I was, I let the water fall on my head, stand there, enjoy the warm water, and think about how fas
+- 503 | Tim clip repost @timchaos.mindset (original on his IG) | caption: for sure @tim chao #entrepreneur #viralvideo  | ON-SCREEN: Mom: Are you bringing a girl to Christmas this year? | https://www.tiktok.com/@timchaos.mindset/video/7703799022569426206
+  - transcript: [Music]
+- 502 | Tim clip repost @timchaos.mindset (original on his IG) | caption: so much better @tim chao  | ON-SCREEN: "I want to get rich alone" | https://www.tiktok.com/@timchaos.mindset/video/7703422176010997006
+  - transcript: I've been confused as of late Yeah
+- 493 | Tim clip repost @timchaos.mindset (original on his IG) | caption: they all print @tim chao (youtube in bio) #viralvideo #entrepreneur #... | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7708214923284729119
+  - transcript: Tim, how much money you making each month? Just hit my first 200k plus a month in September, the last month. Tell us the exact number. 241,000. Would you sell to make that? I sell AI. And also teach guys how to sell AI as well.
+- 493 | Tim clip repost @timchaos.mindset (original on his IG) | caption: hop on fort @tim chao #entrepreneur #viralvideo  | ON-SCREEN: Making money is like fortnite... | https://www.tiktok.com/@timchaos.mindset/video/7702130107577666830
+  - transcript: [outro music]
+- 481 | Tim clip repost @timchaos.mindset (original on his IG) | caption: a little effort @tim chao #entrepreneur #viralvideo #fyp  | ON-SCREEN: (none readable) | https://www.tiktok.com/@timchaos.mindset/video/7707755136717770014
+  - transcript: (upbeat music)

@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Content Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<style>
+:root{--bg:#0b0b0f;--card:#15151c;--line:#262631;--mut:#8b8b99;--acc:#ffd400;--ok:#3ddc84;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eee;font:15px/1.5 -apple-system,BlinkMacSystemFont,Inter,sans-serif}
+header{display:flex;align-items:center;gap:28px;padding:16px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0b0fee;backdrop-filter:blur(8px);z-index:5}
+header b{font-size:18px}header b span{color:var(--acc)}nav{display:flex;gap:4px}nav a{padding:8px 14px;border-radius:9px;color:var(--mut);cursor:pointer;text-decoration:none}
+nav a.on{background:var(--card);color:#fff}header .r{margin-left:auto;color:var(--mut);font-size:13px}header .r a{color:var(--mut)}
+main{max-width:1100px;margin:0 auto;padding:28px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+h2{margin:0 0 6px;font-size:20px}.sub{color:var(--mut);margin:0 0 18px;font-size:14px}
+#drop{border:2px dashed #3a3a48;border-radius:16px;padding:48px;text-align:center;cursor:pointer;transition:.15s}#drop.hov{border-color:var(--acc);background:#ffd40010}
+#drop .big{font-size:18px;font-weight:600}.bar{height:8px;background:#22222c;border-radius:6px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.jobs3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.pick{border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#101016}
+.pick.on{border-color:var(--acc);background:#ffd40012}.pick b{display:block}.pick small{color:var(--mut)}
+button{padding:11px 18px;border:0;border-radius:10px;background:var(--acc);color:#111;font-weight:700;cursor:pointer;font-size:14px}button.g{background:#24242e;color:#ddd}button:disabled{opacity:.4}
+select,input[type=text],textarea{background:#0e0e14;border:1px solid var(--line);color:#fff;border-radius:10px;padding:10px 12px;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.job{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#111118}.job .top{display:flex;gap:10px;align-items:center}
+.pill{font-size:12px;padding:3px 9px;border-radius:20px;background:#24242e;color:#ccc}.pill.running{background:#ffd40022;color:var(--acc)}.pill.done{background:#3ddc8422;color:var(--ok)}.pill.failed{background:#ff6b6b22;color:var(--bad)}
+.job .last{color:var(--mut);font-size:13px;margin-top:6px;font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.outs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.outs a{font-size:13px;padding:6px 10px;border-radius:8px;background:#1e1e28;color:#ddd;text-decoration:none}.outs a.mp4{background:#ffd40020;color:var(--acc)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--acc);border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500;cursor:pointer}
+td.n{text-align:right;font-variant-numeric:tabular-nums}td img{width:54px;height:96px;object-fit:cover;border-radius:6px;background:#222}.kw{font-size:11px;color:#ff9f43}
+.md{line-height:1.65}.md h1,.md h2,.md h3{margin-top:1.3em}.md table{margin:10px 0}.md code{background:#22222c;padding:1px 5px;border-radius:4px}.md a{color:var(--acc)}
+.list a{display:block;padding:10px 12px;border-radius:9px;color:#ddd;text-decoration:none;cursor:pointer}.list a:hover{background:#1e1e28}
+.vid{max-width:100%;max-height:70vh;border-radius:12px;background:#000}.thumbs img{width:32%;border-radius:8px;margin-right:1%}
+.hide{display:none}
+</style></head><body>
+<header><b>Content <span>Studio</span></b><nav>
+<a data-t="studio" class="on">Edit video</a><a data-t="jobs">Jobs</a><a data-t="youtube">YouTube package</a><a data-t="scripts">Reel scripts</a><a data-t="reels">Top reels</a></nav>
+<div class="r"><a href="/logout">Sign out</a></div></header>
+<main>
+<section id="studio">
+ <div class="card"><h2>Drop a video</h2><p class="sub">Any size: multi-GB long-form is fine. It uploads in pieces and resumes if the connection drops.</p>
+  <div id="drop"><div class="big">Drag a video here</div><div class="sub" style="margin:6px 0 0">or click to choose</div><input id="fi" type="file" accept="video/*" class="hide"></div>
+  <div id="upw" class="hide"><div class="row" style="justify-content:space-between"><span id="upn"></span><span id="upp" class="sub" style="margin:0"></span></div><div class="bar"><i id="upb"></i></div></div>
+  <div class="row"><span class="sub" style="margin:0">Or use an earlier upload:</span><select id="prev"><option value="">—</option></select></div>
+ </div>
+ <div class="card"><h2>What should I do with it?</h2>
+  <div class="jobs3">
+   <div class="pick on" data-k="reel"><b>Reel auto-edit</b><small>Cuts silences, mistakes and retakes. Loudness −14 LUFS, bold captions, 9:16.</small></div>
+   <div class="pick" data-k="longform"><b>Long-form edit</b><small>Cuts retakes and dead air, keeps the frame. Gives the final video, an EDL and a cut list.</small></div>
+   <div class="pick" data-k="clips"><b>Clip finder</b><small>Opus picks the strongest moments, pulls a hook to the front, renders 9:16 captioned clips.</small></div>
+  </div>
+  <div class="row" id="opts"></div>
+  <div class="row"><button id="go" disabled>Start</button><span id="gomsg" class="sub" style="margin:0"></span></div>
+ </div>
+</section>
+<section id="jobs" class="hide"><div id="joblist"></div></section>
+<section id="youtube" class="hide">
+ <div class="card"><h2>YouTube package</h2><p class="sub">Give an idea, or ask for ideas. I study outlier videos (views vs the channel's usual), then write 5 titles, the scripted 30-second intro (7-point checklist), section bullets and 3 thumbnail concepts with rendered drafts from your real footage. Takes ~5-10 min.</p>
+  <textarea id="idea" rows="3" style="width:100%" placeholder="e.g. Why I quit a $20k/month business I hated"></textarea>
+  <div class="row"><button id="ytgo">Build package</button><button class="g" id="ytideas">Give me ideas</button><span id="ytmsg" class="sub" style="margin:0"></span></div></div>
+ <div id="ytlist"></div>
+</section>
+<section id="scripts" class="hide"><div class="card"><h2>Reel scripts</h2><p class="sub">Written every morning at 8am from the accordion plan and what's working.</p><div class="list" id="slist"></div></div><div class="card md hide" id="sview"></div></section>
+<section id="reels" class="hide"><div class="card"><h2>Top reels</h2><p class="sub" id="rsub"></p>
+ <div class="row" style="margin:0 0 12px"><select id="rsort"><option value="views">Views</option><option value="shares">Shares</option><option value="saves">Saves</option><option value="comments">Comments</option><option value="likes">Likes</option><option value="watch_s">Avg watch time</option></select>
+ <select id="rdays"><option value="0">All time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+ <label class="sub" style="margin:0"><input type="checkbox" id="rnokw"> Hide "comment KEYWORD" reels (they inflate comments)</label>
+ <button class="g" id="rref">Refresh from Instagram</button></div>
+ <table id="rtab"></table></div></section>
+<div id="viewer" class="card hide"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let FILE=null,KIND='reel',TAB='studio';
+const api=async(u,o)=>{const r=await fetch(u,o);if(r.status==401)location='/login';return r.json()};
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+function tab(t){TAB=t;$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));$$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=t));$('#viewer').classList.add('hide');
+ if(t=='jobs')loadJobs();if(t=='youtube')loadJobs();if(t=='scripts')loadScripts();if(t=='reels')loadReels();}
+$$('nav a').forEach(a=>a.onclick=()=>tab(a.dataset.t));
+// --- upload ---
+const drop=$('#drop'),fi=$('#fi');drop.onclick=()=>fi.click();fi.onchange=()=>fi.files[0]&&upload(fi.files[0]);
+['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('hov')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('hov')}));
+drop.addEventListener('drop',ev=>ev.dataTransfer.files[0]&&upload(ev.dataTransfer.files[0]));
+const CH=48*1024*1024;
+async function upload(f){$('#upw').classList.remove('hide');$('#upn').textContent=f.name;$('#go').disabled=true;FILE=null;
+ const {id}=await post('/api/upload/init',{name:f.name,size:f.size});let off=0,t0=Date.now();
+ while(off<f.size){const end=Math.min(off+CH,f.size);let ok=false;
+  for(let tries=0;tries<6&&!ok;tries++){try{const r=await fetch(`/api/upload/${id}?offset=${off}`,{method:'PUT',body:f.slice(off,end)});
+    if(r.status==409){off=(await r.json()).have;ok=true;break}if(r.ok){off=(await r.json()).have;ok=true}}catch(e){await new Promise(r=>setTimeout(r,2000*(tries+1)));
+    try{off=(await api(`/api/upload/${id}`)).have}catch(_){}}}
+  if(!ok){$('#upp').textContent='Upload failed. Drop it again to retry.';return}
+  const p=off/f.size,mbps=off/1e6/((Date.now()-t0)/1000);$('#upb').style.width=(p*100)+'%';
+  $('#upp').textContent=`${(off/1e9).toFixed(2)} / ${(f.size/1e9).toFixed(2)} GB · ${mbps.toFixed(1)} MB/s · ${Math.round((f.size-off)/1e6/mbps)}s left`;}
+ const st=await api(`/api/upload/${id}`);FILE=st.path;$('#upp').textContent='Uploaded ✓';$('#go').disabled=false;loadPrev();}
+async function loadPrev(){const u=await api('/api/uploads');$('#prev').innerHTML='<option value="">—</option>'+u.map(x=>`<option value="${x.path}" ${x.path==FILE?'selected':''}>${x.name} (${x.mb} MB)</option>`).join('')}
+$('#prev').onchange=e=>{FILE=e.target.value||null;$('#go').disabled=!FILE};
+// --- job picker ---
+const OPTS={reel:`<label class="sub" style="margin:0">Captions <select id="o_cap"><option>bold-pop</option><option>clean</option><option>boxed</option><option>subtitle</option><option>none</option></select></label><label class="sub" style="margin:0"><input type="checkbox" id="o_cuts" checked> Cut mistakes &amp; silences</label>`,
+ longform:`<span class="sub" style="margin:0">Output keeps the frame (16:9 stays 16:9). Loudness −14 LUFS.</span>`,
+ clips:`<label class="sub" style="margin:0">How many clips <select id="o_n"><option>3</option><option selected>6</option><option>10</option></select></label><label class="sub" style="margin:0"><input type="checkbox" id="o_hook" checked> Pull a hook to the front</label>`};
+function pick(k){KIND=k;$$('.pick').forEach(p=>p.classList.toggle('on',p.dataset.k==k));$('#opts').innerHTML=OPTS[k]}
+$$('.pick').forEach(p=>p.onclick=()=>pick(p.dataset.k));pick('reel');
+$('#go').onclick=async()=>{const o={};if(KIND=='reel'){o.captions=$('#o_cap').value;o.cuts=$('#o_cuts').checked}if(KIND=='clips'){o.n=+$('#o_n').value;o.hook=$('#o_hook').checked}
+ await post('/api/jobs',{kind:KIND,file:FILE,options:o});tab('jobs')};
+// --- jobs ---
+const fmt=s=>s<60?s+'s':Math.floor(s/60)+'m '+(s%60)+'s';
+function jobHTML(j){const run=j.status=='running';return `<div class="job"><div class="top"><b>${j.title}</b><span class="sub" style="margin:0">${j.label||''}</span>
+ <span style="margin-left:auto" class="pill ${j.status}">${run?'<span class="spin"></span> ':''}${j.stage}</span><span class="sub" style="margin:0">${j.elapsed?fmt(j.elapsed):''}</span>
+ ${['queued','running'].includes(j.status)?`<button class="g" onclick="cancelJob('${j.id}')">Cancel</button>`:''}</div>
+ ${j.status!='done'?`<div class="last">${(j.last||'').replace(/</g,'&lt;')}</div>`:''}
+ <div class="outs">${j.outputs.map(o=>`<a class="${o.name.endsWith('.mp4')?'mp4':''}" onclick="openOut('${o.url}','${o.name}')">${o.name} <span style="opacity:.6">${o.mb} MB</span></a>`).join('')}</div></div>`}
+let JT;async function loadJobs(){clearTimeout(JT);const js=await api('/api/jobs');
+ $('#joblist').innerHTML=js.filter(j=>j.kind!='youtube').map(jobHTML).join('')||'<div class="card sub">No jobs yet. Drop a video on the Edit video tab.</div>';
+ $('#ytlist').innerHTML=js.filter(j=>j.kind=='youtube').map(jobHTML).join('');
+ if(js.some(j=>['queued','running'].includes(j.status)))JT=setTimeout(()=>(TAB=='jobs'||TAB=='youtube')&&loadJobs(),3000)}
+async function cancelJob(id){await post(`/api/jobs/${id}/cancel`,{});loadJobs()}
+async function openOut(url,name){const v=$('#viewer');v.classList.remove('hide');const dl=`<div class="row" style="margin:0 0 12px"><b>${name}</b><a style="margin-left:auto" href="${url}?dl=1"><button>Download</button></a><button class="g" onclick="$('#viewer').classList.add('hide')">Close</button></div>`;
+ if(name.endsWith('.mp4'))v.innerHTML=dl+`<video class="vid" src="${url}" controls autoplay></video>`;
+ else if(/\.(png|jpg)$/.test(name))v.innerHTML=dl+`<img src="${url}" style="max-width:100%;border-radius:10px">`;
+ else if(name.endsWith('.md'))v.innerHTML=dl+`<div class="md">${marked.parse(await (await fetch(url)).text())}</div>`;
+ else v.innerHTML=dl+`<pre style="white-space:pre-wrap;font-size:12px">${(await (await fetch(url)).text()).slice(0,20000).replace(/</g,'&lt;')}</pre>`;
+ v.scrollIntoView({behavior:'smooth'})}
+// --- youtube ---
+$('#ytgo').onclick=async()=>{const idea=$('#idea').value.trim();if(!idea){$('#ytmsg').textContent='Type an idea, or press Give me ideas.';return}await post('/api/jobs',{kind:'youtube',options:{idea}});$('#ytmsg').textContent='Started. It shows below.';loadJobs()};
+$('#ytideas').onclick=async()=>{await post('/api/jobs',{kind:'youtube',options:{idea:'ideas'}});$('#ytmsg').textContent='Started. It shows below.';loadJobs()};
+// --- scripts ---
+async function loadScripts(){const s=await api('/api/scripts');$('#slist').innerHTML=s.map(x=>`<a onclick="showScript('${x.url}')">${x.name} <span class="sub">· ${x.date}</span></a>`).join('')||'<span class="sub">No scripts yet. The 8am routine writes them here.</span>';if(s[0])showScript(s[0].url)}
+async function showScript(u){const v=$('#sview');v.classList.remove('hide');v.innerHTML=marked.parse(await (await fetch(u)).text())}
+// --- reels ---
+async function loadReels(){const d=await api(`/api/reels?sort=${$('#rsort').value}&days=${$('#rdays').value}&nokw=${$('#rnokw').checked?1:0}`);
+ $('#rsub').textContent=`${d.count} reels from @chriswesst, real Instagram insights · pulled ${d.pulled||''}`;
+ $('#rtab').innerHTML=`<tr><th></th><th>Reel</th><th>Date</th><th>Views</th><th>Shares</th><th>Saves</th><th>Comments</th><th>Avg watch</th></tr>`+d.reels.map(r=>`<tr><td><a href="${r.url}" target="_blank"><img src="${r.thumb||''}" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></a></td>
+ <td><a href="${r.url}" target="_blank" style="color:#ddd;text-decoration:none">${r.caption.replace(/</g,'&lt;')}</a>${r.keyword_cta?'<div class="kw">keyword CTA</div>':''}</td><td>${r.date}</td>
+ <td class="n">${r.views.toLocaleString()}</td><td class="n">${r.shares.toLocaleString()}</td><td class="n">${r.saves.toLocaleString()}</td><td class="n">${r.comments.toLocaleString()}</td><td class="n">${r.watch_s}s</td></tr>`).join('')}
+['#rsort','#rdays','#rnokw'].forEach(s=>$(s).onchange=loadReels);
+$('#rref').onclick=async()=>{await post('/api/jobs',{kind:'perf'});$('#rref').textContent='Refreshing… (1-2 min)';setTimeout(()=>{$('#rref').textContent='Refresh from Instagram';loadReels()},120000)};
+loadPrev();
+</script></body></html>

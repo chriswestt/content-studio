@@ -1,0 +1,85 @@
+{
+ "creator_name": "Chris West",
+ "brand_name": "AIOB",
+ "handle": "@chriswesst",
+ "platform": "Instagram",
+ "niche": "I install done-for-you AI agencies (AIOB, the AI-Operated Business) for people who want an AI business that runs without them, mainly corporate 9-to-5ers and stuck agency owners",
+ "transcriber": "local",
+ "accent": "#FFFFFF",
+ "accent_name": "white (PROVISIONAL, AIOB palette undefined)",
+ "bg": "#010B13",
+ "font_main_name": "Helvetica (pack default; renders as Nimbus Sans on this Linux box)",
+ "font_main_bold": {
+  "local": [
+   "Helvetica Neue Bold",
+   "HelveticaNeue-Bold",
+   "Helvetica Bold",
+   "Helvetica-Bold",
+   "Nimbus Sans Bold",
+   "NimbusSans-Bold"
+  ]
+ },
+ "font_main_regular": {
+  "local": [
+   "Helvetica Neue",
+   "HelveticaNeue",
+   "Helvetica",
+   "Nimbus Sans",
+   "NimbusSans-Regular"
+  ]
+ },
+ "output_rule": "/workspace/pipeline/out/pack/<slug> (Content Studio delivers from there)",
+ "work_root": "/workspace/edit-work",
+ "projects_root": "/workspace/edit-projects",
+ "sfx_dir": "none yet (reels are delivered without sound effects)",
+ "music_dir": "none yet",
+ "music_rule": "ask",
+ "proof_dir": "none yet (ask the creator for each real asset)",
+ "skills": {
+  "creator-setup": {
+   "configured": "2026-10-22"
+  },
+  "business-short-form-reels": {
+   "camera_setup": "phone, vertical 4K (2160x3840), handheld/selfie, in the moment (outdoors, car, gym); some takes 1080p horizontal",
+   "working_style": "build-first",
+   "cta_style": "no spoken CTA; the reel ends on the point. CTA lives in the caption only, e.g. full video on my YouTube in bio",
+   "configured": "2026-10-22"
+  },
+  "cutout-backdrop-reel": {
+   "configured": "2026-10-22"
+  },
+  "cutout-grid-reel": {
+   "configured": "2026-10-22"
+  },
+  "depth-ui-reel": {
+   "configured": "2026-10-22"
+  },
+  "educational-youtube-editor": {
+   "configured": "2026-10-22"
+  },
+  "explainer-panel-reel": {
+   "configured": "2026-10-22"
+  },
+  "fitted-stacked-captions": {
+   "configured": "2026-10-22"
+  },
+  "glass-explainer-reel": {
+   "configured": "2026-10-22"
+  },
+  "image-cluster-reel": {
+   "configured": "2026-10-22"
+  },
+  "ranking-format": {
+   "configured": "2026-10-22"
+  },
+  "split-reel": {
+   "configured": "2026-10-22"
+  },
+  "split-screen-document-plus-animations": {
+   "configured": "2026-10-22"
+  },
+  "visual-essay-reel": {
+   "configured": "2026-10-22"
+  }
+ }
+}

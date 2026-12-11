@@ -1,0 +1,10 @@
+{
+ "title": "Ad title",
+ "hook": {"word": "BUILD", "until": 0.85},
+ "keywords": [],
+ "caps": [],
+ "zoom_every": 2.7,
+ "broll": [],
+ "icons": [],
+ "texts": []
+}

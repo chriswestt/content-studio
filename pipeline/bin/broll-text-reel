@@ -1,0 +1,203 @@
+#!/usr/bin/env bash
+# Simple 9:16 B-roll + static title + music bed reel.
+# No validators. Built for many title/B-roll variations of the same treatment.
+#
+# Usage:
+#   broll-text-reel CLIP TITLE OUTPUT
+#   broll-text-reel CLIP TITLE OUTPUT [--start SEC] [--duration SEC] [--music FILE] [--music-start SEC] [--y FRAC]
+#
+# TITLE may contain a line break (write it as \n, or pass a real newline). By default the
+# breaks are re-chosen so the lines are balanced (see below).
+# Defaults: --start 0 --duration 7
+# --y is the title block's vertical center as a fraction of frame height (0=top, 1=bottom).
+#   Default: 0.1625, the original upper-third placement.
+# Default type size is 78 (about 1.5x the original 52). Text max width is ~80% of the
+# 1080px frame (>=108px margin each side); a title too wide for that is shrunk to fit.
+# Balanced line breaking (Chris, 2026-12-08, standing rule for every reel): the top and
+# bottom lines of the text should match (roughly equal width, all lines centered). The
+# script picks the break (1 or 2 lines; --max-lines N allows more) with the smallest width
+# difference between lines that still fits at the default size. --keep-breaks uses the
+# line breaks exactly as typed in TITLE.
+# Layout code lives in /workspace/pipeline/bin/broll-text-layout.py.
+# Default music: the next track in /workspace/media/music/reel-rotation/manifest.json,
+# starting at that track's viral_start_sec. Round-robin order is stored in state.json
+# next to the manifest. --music FILE still picks a specific bed; if that file is in
+# the manifest, it also starts at viral_start_sec unless --music-start is set.
+# --music-start SEC overrides the music start. --start is still the B-roll in-point.
+set -euo pipefail
+
+MANIFEST="/workspace/media/music/reel-rotation/manifest.json"
+STATE="/workspace/media/music/reel-rotation/state.json"
+DIAMONDS="/workspace/edit-work/listicles/music/diamonds dancing audio.mp3"
+
+usage() {
+  echo "usage: broll-text-reel CLIP TITLE OUTPUT [--start SEC] [--duration SEC] [--music FILE] [--music-start SEC] [--y FRAC] [--keep-breaks] [--max-lines N]" >&2
+  echo "  TITLE is 1–2 lines (use \\n for the break). Output is 1080x1920 mp4." >&2
+  echo "  --y is the title block's center as a fraction of frame height (default 0.1625, clamped to the IG safe area: text top >=15%, bottom <=65%)." >&2
+  echo "  With no --music, cycles the reel-rotation manifest and starts at each track's viral point." >&2
+  echo "  --music-start overrides the music in-point (viral_start_sec when the track is in the manifest)." >&2
+  exit 2
+}
+
+if [ "$#" -lt 3 ]; then
+  usage
+fi
+
+CLIP=$1
+TITLE=$2
+OUTPUT=$3
+shift 3
+
+START=0
+DURATION=7
+Y_FRAC=0.1625
+MUSIC=""
+MUSIC_START=""
+KEEP_BREAKS=0
+MAX_LINES=2
+FONT="/workspace/knowledge/businesses/aiob/brand/fonts/NeueHaasDisplay-Bold.ttf"
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --start) START=${2:?}; shift 2 ;;
+    --duration) DURATION=${2:?}; shift 2 ;;
+    --music) MUSIC=${2:?}; shift 2 ;;
+    --music-start) MUSIC_START=${2:?}; shift 2 ;;
+    --y) Y_FRAC=${2:?}; shift 2 ;;
+    --keep-breaks) KEEP_BREAKS=1; shift ;;
+    --max-lines) MAX_LINES=${2:?}; shift 2 ;;
+    -h|--help) usage ;;
+    *) echo "unknown arg: $1" >&2; usage ;;
+  esac
+done
+
+if [ ! -f "$CLIP" ]; then
+  echo "clip not found: $CLIP" >&2
+  exit 1
+fi
+if [ ! -f "$FONT" ]; then
+  echo "font not found: $FONT" >&2
+  exit 1
+fi
+
+# Resolve music path and start. When --music is omitted, take the next rotation
+# track and advance state.json. --music-start always wins when it is passed.
+MUSIC_INFO=$(python3 - "$MANIFEST" "$STATE" "${MUSIC}" "${MUSIC_START}" << 'PY'
+import json, os, sys
+from pathlib import Path
+
+manifest_path, state_path, music, music_start = sys.argv[1:5]
+man_dir = Path(manifest_path).resolve().parent
+tracks = []
+if Path(manifest_path).is_file():
+    data = json.loads(Path(manifest_path).read_text())
+    tracks = data.get("tracks") or []
+
+def resolve(entry):
+    p = Path(entry["file"])
+    if not p.is_absolute():
+        p = man_dir / p
+    return p
+
+def viral_for(path: Path):
+    try:
+        path = path.resolve()
+    except OSError:
+        path = Path(path)
+    name = path.name
+    for t in tracks:
+        rp = resolve(t)
+        try:
+            same = rp.resolve() == path
+        except OSError:
+            same = rp == path or rp.name == name
+        if same or rp.name == name:
+            return float(t.get("viral_start_sec", 0))
+    return None
+
+rotate = not music
+if rotate:
+    if not tracks:
+        sys.exit("reel-rotation manifest not found or empty: " + manifest_path)
+    idx = 0
+    st = Path(state_path)
+    if st.is_file():
+        try:
+            idx = int(json.loads(st.read_text()).get("next_index", 0))
+        except Exception:
+            idx = 0
+    idx = idx % len(tracks)
+    track = tracks[idx]
+    music_path = resolve(track)
+    start = track.get("viral_start_sec", 0)
+    st.write_text(json.dumps({"next_index": (idx + 1) % len(tracks)}, indent=2) + "\n")
+    auto = "rotation"
+else:
+    music_path = Path(music)
+    looked = viral_for(music_path)
+    start = looked if looked is not None else 0
+    auto = "manifest" if looked is not None else "zero"
+
+if music_start != "":
+    start = music_start
+    auto = "override"
+
+print(music_path)
+print(start)
+print(auto)
+PY
+)
+
+MUSIC=$(printf '%s\n' "$MUSIC_INFO" | sed -n '1p')
+MUSIC_START=$(printf '%s\n' "$MUSIC_INFO" | sed -n '2p')
+MUSIC_START_SRC=$(printf '%s\n' "$MUSIC_INFO" | sed -n '3p')
+
+if [ ! -f "$MUSIC" ]; then
+  echo "music not found: $MUSIC" >&2
+  exit 1
+fi
+
+# Diamonds Dancing was mixed at +8dB. The rotation tracks are already loud, so
+# leave them at 0dB. Same if --music points at something else.
+if [ "$(python3 -c "import os,sys; print('yes' if os.path.realpath(sys.argv[1])==os.path.realpath(sys.argv[2]) else 'no')" "$MUSIC" "$DIAMONDS")" = "yes" ]; then
+  VOLUME=8dB
+else
+  VOLUME=0dB
+fi
+
+echo "music=$(basename "$MUSIC") music_start=${MUSIC_START}s (${MUSIC_START_SRC}) volume=${VOLUME}" >&2
+
+WORKDIR=$(mktemp -d)
+trap 'rm -rf "$WORKDIR"' EXIT
+
+python3 /workspace/pipeline/bin/broll-text-layout.py "$TITLE" "$WORKDIR" "$FONT" "$Y_FRAC" "$KEEP_BREAKS" "$MAX_LINES"
+
+NLINES=$(cat "$WORKDIR/nlines.txt")
+FONTSIZE=$(cat "$WORKDIR/fontsize.txt")
+BORDERW=$(cat "$WORKDIR/borderw.txt")
+SPACING=$(cat "$WORKDIR/spacing.txt")
+Y1=$(cat "$WORKDIR/y1.txt")
+# Fade: short in, 1.2s out, clamped so a very short clip still fades.
+FADE_IN=0.3
+FADE_OUT=1.2
+
+FADE_OUT_START=$(python3 -c "d=float('$DURATION'); fo=min($FADE_OUT, max(0.2, d*0.2)); print(max(0.0, d-fo)); print(fo)" | head -1)
+FADE_OUT_DUR=$(python3 -c "d=float('$DURATION'); fo=min($FADE_OUT, max(0.2, d*0.2)); print(max(0.0, d-fo)); print(fo)" | tail -1)
+
+VF="scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,trim=start=${START}:duration=${DURATION},setpts=PTS-STARTPTS"
+for i in $(seq 1 "$NLINES"); do
+  YI=$(( Y1 + (i - 1) * SPACING ))
+  VF="$VF,drawtext=fontfile=${FONT}:textfile=${WORKDIR}/line${i}.txt:fontsize=${FONTSIZE}:fontcolor=white:borderw=${BORDERW}:bordercolor=black:x=(w-text_w)/2:y=${YI}"
+done
+
+mkdir -p "$(dirname "$OUTPUT")"
+
+ffmpeg -y -ss "$START" -i "$CLIP" -ss "$MUSIC_START" -i "$MUSIC" -filter_complex "\
+[0:v]${VF}[v];\
+[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:${DURATION},asetpts=PTS-STARTPTS,volume=${VOLUME},afade=t=in:st=0:d=${FADE_IN},afade=t=out:st=${FADE_OUT_START}:d=${FADE_OUT_DUR}[a]\
+" -map "[v]" -map "[a]" -t "$DURATION" \
+  -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -r 30 \
+  -c:a aac -b:a 192k -ar 48000 -movflags +faststart \
+  "$OUTPUT" -hide_banner -loglevel error
+
+echo "$OUTPUT"

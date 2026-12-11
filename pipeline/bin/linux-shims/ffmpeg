@@ -1,0 +1,14 @@
+#!/bin/bash
+# Linux stand-in for Apple's VideoToolbox encoders (Content Editor agent, 2026-10-22).
+# Rewrites hevc_videotoolbox / h264_videotoolbox to libx264 (-preset fast) and drops the hvc1 tag; everything else passes
+# straight to the real ffmpeg. Only active when /workspace/pipeline/bin/hf-env has been sourced.
+a=(); skip=0
+for x in "$@"; do
+  if [ $skip = 1 ]; then skip=0; [ "$x" = hvc1 ] && continue; a+=("-tag:v" "$x"); continue; fi
+  case "$x" in
+    hevc_videotoolbox|h264_videotoolbox) a+=(libx264 -preset fast -pix_fmt yuv420p);;
+    -tag:v) skip=1;;
+    *) a+=("$x");;
+  esac
+done
+exec /usr/bin/ffmpeg "${a[@]}"

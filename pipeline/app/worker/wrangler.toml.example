@@ -1,0 +1,20 @@
+# Copy to wrangler.toml in this folder, then: npx wrangler deploy
+name = "content-studio"            # your Worker name -> https://content-studio.YOUR_SUBDOMAIN.workers.dev
+main = "worker.js"
+compatibility_date = "2026-10-01"
+# account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"   # or set CLOUDFLARE_ACCOUNT_ID in the env
+
+# index.html, login.html and assets/*.b64 are imported as text modules
+[[rules]]
+type = "Text"
+globs = ["**/*.html", "**/*.b64"]
+fallthrough = false
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "YOUR_BUCKET_NAME"   # create first: npx wrangler r2 bucket create YOUR_BUCKET_NAME (keep it PRIVATE)
+
+# Secrets (never in this file):
+#   npx wrangler secret put APP_PASSWORD_SHA256   (printf '%s' 'YOUR_STUDIO_PASSWORD' | sha256sum)
+#   npx wrangler secret put SESSION_KEY
+#   npx wrangler secret put BOX_TOKEN
