@@ -29,7 +29,7 @@ The bot generates `content_app_box_token` and `content_app_session_key` itself a
 ## 3. Bootstrap prompt (copy and paste into your Grok Bot)
 
 ```text
-Set up Content Studio on your box from the GitHub repo REPO_URL. Follow SETUP_FOR_GROKBOT.md section 4 exactly, in order.
+Set up Content Studio on your box from the GitHub repo https://github.com/chriswestt/content-studio. Follow SETUP_FOR_GROKBOT.md section 4 exactly, in order.
 Rules: never print, log or commit any secret value. Read secrets only from ~/.secrets files. Don't post anything to any social account.
 Test every step before moving on, and quality never drops for speed.
 When done, show me: the Studio URL, the output of bin/check-deps.sh, and a finished clip-finder test job.
@@ -41,7 +41,7 @@ adapting the brand, voice and story files to me (ask me questions one at a time 
 
 ### 4.1 Get the code into the right places
 ```bash
-git clone REPO_URL /workspace/content-studio-src && cd /workspace/content-studio-src
+git clone https://github.com/chriswestt/content-studio /workspace/content-studio-src && cd /workspace/content-studio-src
 mkdir -p /workspace/pipeline /workspace/skills /workspace/knowledge ~/.claude/skills ~/.codex/skills /home/box/agent-data/workflows ~/.secrets
 cp -rn pipeline/. /workspace/pipeline/
 cp -rn skills/cli/* /workspace/skills/
